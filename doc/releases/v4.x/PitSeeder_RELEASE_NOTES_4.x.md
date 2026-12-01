@@ -6,7 +6,7 @@
 - Coordination tag: `v4.7.4`
 
 ### Highlights
-- PitSeeder joins the coordinated 4.7.4 release.
+- `--window` retains the activity flag from a write claim. Read-only exports leave flags untouched. Rejected strict patches leave missing pit directories absent.
 
 ### Coordinated Dependencies
 - Aligned with RAIkeep synchronized `4.7.4` line.

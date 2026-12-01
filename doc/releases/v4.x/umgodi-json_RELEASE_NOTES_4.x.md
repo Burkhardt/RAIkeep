@@ -6,7 +6,7 @@
 - Coordination tag: `v4.7.4`
 
 ### Highlights
-- umgodi-json joins the coordinated 4.7.4 release.
+- The Python CLI and `pits` share the same `--window` help. A successful write claim creates the activity flag that this option retains.
 
 ### Coordinated Dependencies
 - Aligned with RAIkeep synchronized `4.7.4` line.

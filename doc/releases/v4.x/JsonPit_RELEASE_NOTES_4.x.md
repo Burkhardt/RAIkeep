@@ -6,7 +6,7 @@
 - Coordination tag: `v4.7.4`
 
 ### Highlights
-- JsonPit joins the coordinated 4.7.4 release.
+- Read-only change-file discovery inspects the existing directory without creating it.
 
 ### Coordinated Dependencies
 - Aligned with RAIkeep synchronized `4.7.4` line.

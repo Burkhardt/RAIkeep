@@ -6,7 +6,9 @@
 - Coordination tag: `v4.7.4`
 
 ### Highlights
+- Read the configured cloud role names with `amafu list test|live` and their directory paths with `amafu list cloud test|live`.
 - Import named album catalogs such as `PointL26_album.json` into the album’s 8×2 item directory. The filename supplies the album ID.
+- `--window` retains the activity flag from a write claim. Read-only exports leave flags untouched. Rejected strict patches leave missing pit directories absent.
 
 ### Coordinated Dependencies
 - Aligned with RAIkeep synchronized `4.7.4` line.
