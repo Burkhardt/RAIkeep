@@ -179,6 +179,8 @@ Organize behavior:
 
 Use `--debug` for full source/destination paths and resolution diagnostics.
 
+For an album catalog, `iorg organize --source PointL26_album.json --root /srv/images --tenant Vanguard` takes the eight-character album ID from the filename and copies the file to `/srv/images/Vanguard/PointL26/PointL26/PointL26_album.json`. A bare `album.json` with `--item-id PointL26` keeps its existing destination at `/srv/images/Vanguard/PointL26/album.json`.
+
 ## Discover files with `list`
 
 `list` recursively searches one resolved subscriber tree and is strictly

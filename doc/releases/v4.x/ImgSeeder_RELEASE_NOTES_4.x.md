@@ -1,5 +1,18 @@
 # ImgSeeder Release Notes 4.x
 
+## 4.7.4
+
+- Release version: `4.7.4`
+- Coordination tag: `v4.7.4`
+
+### Highlights
+- Import named album catalogs such as `PointL26_album.json` into the album’s 8×2 item directory. The filename supplies the album ID.
+
+### Coordinated Dependencies
+- Aligned with RAIkeep synchronized `4.7.4` line.
+
+---
+
 ## 4.7.3
 
 - Release version: `4.7.3`
