@@ -42,6 +42,14 @@ summary, use `Coordinated X.Y.Z release`.
 
 Do not rewrite published history solely to change older commit subjects.
 
+## Public CLI decisions
+
+When adding, removing, or changing a public command or option, check in the
+decision and its rationale. Identify the affected CLIs, alternatives considered,
+caller impact and migration path, and link the decision from the relevant
+change or release note. Record why the chosen direction serves users when
+aligning commands across engines.
+
 ## CLI help presentation
 
 Follow [cli-style.md](https://github.com/Burkhardt/RAIkeep/blob/main/doc/cli-style.md)
