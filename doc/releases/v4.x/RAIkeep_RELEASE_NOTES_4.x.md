@@ -1,5 +1,18 @@
 # RAIkeep Release Notes 4.x
 
+## 4.7.5
+
+- Release version: `4.7.5`
+- Coordination tag: `v4.7.5`
+
+### Highlights
+- Read exact or filtered pit items with shared historical projection and zero-flag reads in pits, jpit and umgodi. [CR098 provider report](../../RAIkeep_RELEASE_NOTES_v4.7.5.md)
+
+### Coordinated Dependencies
+- Aligned with RAIkeep synchronized `4.7.5` line.
+
+---
+
 ## 4.7.4
 
 - Release version: `4.7.4`

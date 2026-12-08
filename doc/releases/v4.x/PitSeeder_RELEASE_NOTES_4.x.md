@@ -1,5 +1,18 @@
 # PitSeeder Release Notes 4.x
 
+## 4.7.5
+
+- Release version: `4.7.5`
+- Coordination tag: `v4.7.5`
+
+### Highlights
+- Query living or historical records using get with --where and --select. Command help describes arguments and options. Use shell jq for custom processing of grep and history output.
+
+### Coordinated Dependencies
+- Aligned with RAIkeep synchronized `4.7.5` line.
+
+---
+
 ## 4.7.4
 
 - Release version: `4.7.4`

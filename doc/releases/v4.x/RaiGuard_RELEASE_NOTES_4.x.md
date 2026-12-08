@@ -1,5 +1,18 @@
 # RaiGuard Release Notes 4.x
 
+## 4.7.5
+
+- Release version: `4.7.5`
+- Coordination tag: `v4.7.5`
+
+### Highlights
+- RAI011 detects a whole record read through PitsCommand and resubmitted through a standard-input seed request.
+
+### Coordinated Dependencies
+- Aligned with RAIkeep synchronized `4.7.5` line.
+
+---
+
 ## 4.7.4
 
 - Release version: `4.7.4`

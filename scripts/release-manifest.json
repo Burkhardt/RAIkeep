@@ -1,7 +1,7 @@
 {
 	"$schema": "./release-manifest.schema.json",
 	"name": "RAIkeep",
-	"current_version": "4.7.4",
+	"current_version": "4.7.5",
 	"packages": [
 		{
 			"name": "Amafu",

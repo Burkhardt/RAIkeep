@@ -1,5 +1,18 @@
 # vikela Release Notes 4.x
 
+## 4.7.5
+
+- Release version: `4.7.5`
+- Coordination tag: `v4.7.5`
+
+### Highlights
+- RAI011 detects Python subprocess callers that read a whole pit record, edit it and resubmit it to add.
+
+### Coordinated Dependencies
+- Aligned with RAIkeep synchronized `4.7.5` line.
+
+---
+
 ## 4.7.4
 
 - Release version: `4.7.4`

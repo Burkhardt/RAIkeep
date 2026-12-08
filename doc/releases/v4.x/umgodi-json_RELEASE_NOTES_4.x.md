@@ -1,5 +1,18 @@
 # umgodi-json Release Notes 4.x
 
+## 4.7.5
+
+- Release version: `4.7.5`
+- Coordination tag: `v4.7.5`
+
+### Highlights
+- Read and project records using jpit or umgodi get with --where, --select and tick-accurate --at. Pipe grep and history JSON to jq in the shell.
+
+### Coordinated Dependencies
+- Aligned with RAIkeep synchronized `4.7.5` line.
+
+---
+
 ## 4.7.4
 
 - Release version: `4.7.4`
