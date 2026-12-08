@@ -15,6 +15,15 @@ requires callers to handle a whole-pit array. Grep searches field values.
 History answers which fragments were recorded. Each serves a different need.
 Existing callers can keep using all three commands.
 
+On 2026-12-08 Rainer recalled objecting to the pairing of `get` and `put`
+because it suggested a conventional CRUD workflow in which the caller reads,
+edits and replaces a whole item. This recollection clarifies the design intent.
+The accepted command pair is `get` for reading a projection and `add` for
+submitting a fragment. For example, changing Max's email takes only
+`{"Id":"Max","Email":"max@example.org"}`. A concurrent change to his phone
+number survives because the fragment omits it. Passing the edited projection
+to `add` could replay the old phone number even though the verb is `add`.
+
 ## Delivery plan
 
 1. **Implement the same read contract in both CLIs.** Resolve one existing pit
@@ -49,7 +58,8 @@ Existing callers can keep using all three commands.
    the one valid at that instant. Check stdout, stderr and exit status, and
    verify that reads leave pit files unchanged and create no directories,
    tickets or change files. Replace the old removed-verb assertion for
-   `get` with positive coverage while preserving its other cases.
+   `get` with positive coverage. Keep the explicit regression case that
+   rejects `put`, along with the other retired-verb cases.
 
 4. **Document and release.** Update command and contextual help, parity
    fixtures, and read examples. Show a historical field read and a sparse
