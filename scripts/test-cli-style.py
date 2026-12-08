@@ -14,9 +14,25 @@ from xml.sax.saxutils import escape
 from cloud_test_root import CloudUnavailable, dropbox_test_root
 
 
+def command_help_rows(output: str) -> dict[str, str]:
+	"""Collect documented arguments and options from rendered, redirected help."""
+	section = ""
+	rows = {}
+	for line in output.splitlines():
+		if line in ("Arguments:", "Options:", "Global options:"):
+			section = line
+		elif section and line and not line.startswith("Aliases:"):
+			label, glyph_and_text = line.split("  ", 1)
+			glyph, description = glyph_and_text.split(None, 1)
+			assert len(glyph) == 1 and description.strip(), line
+			rows[label] = description
+	return rows
+
+
 def main() -> int:
 	parser = argparse.ArgumentParser(description=__doc__)
-	parser.parse_args()
+	parser.add_argument("--local", action="store_true", help="exercise explicit local pit roots for directory exports")
+	args = parser.parse_args()
 	root = Path(__file__).resolve().parent.parent
 	sources = [str(root / "umgodi-json"), str(root / "inqaba")]
 	sys.path[:0] = sources
@@ -104,9 +120,10 @@ Console.Write(JsonSerializer.Serialize(new {
 		for hidden in ["--retain-window", "--require-exist", "positional argument:"]:
 			assert hidden not in output, f"Unadvertised alias/explanation leaked: {hidden}"
 
-	# Export the same Dropbox-hosted C#-written pits through both CLIs.
+	# Export the same C#-written pits through both CLIs.
 	python_command = [sys.executable, "-m", "umgodi.cli"]
 	pits_command = ["dotnet", str(root / "PitSeeder/pits/bin/Debug/net10.0/pits.dll")]
+	command_timeout = 30
 	def invoke(command: list[str]) -> str:
 		result = subprocess.run(command, env=environment, capture_output=True, text=True, timeout=command_timeout)
 		assert result.returncode == 0, f"{command}: {result.stdout}\n{result.stderr}"
@@ -121,15 +138,25 @@ Console.Write(JsonSerializer.Serialize(new {
 			if isinstance(result.get(key), str):
 				result[key] = datetime.fromisoformat(result[key].replace("Z", "+00:00")).astimezone(timezone.utc).isoformat()
 		return result
-	try:
-		cloud_root, _ = dropbox_test_root(root)
-	except CloudUnavailable as error:
-		print(f"SKIPPED directory-export parity: {error}")
-		return 0
-	timing_file = cloud_root / "JsonPit" / "timing.json5"
-	timing = loads_json5(timing_file.read_text(encoding="utf-8")) if timing_file.is_file() else {}
-	command_timeout = max(30, 2 * timing.get("TicketDurationSeconds", 120) + 30)
-	with tempfile.TemporaryDirectory(prefix="raikeep-export-parity-", dir=cloud_root) as temporary:
+	verbs = ["get", "grep", "history", "list", "seed", "export", "delete-item", "delete-property", "maintain", "audit"]
+	for verb in verbs:
+		csharp = command_help_rows(invoke([*pits_command, verb, "-n", "-h"]))
+		python = command_help_rows(invoke([*python_command, verb, "-n", "-h"]))
+		# pits also accepts the top-level version switch after a verb.
+		assert csharp.keys() - {"-v, --version"} == python.keys(), (verb, csharp.keys() ^ python.keys())
+		assert "--jq" not in " ".join(csharp), verb
+	print(f"Help parity passed for {len(verbs)} commands and {len(labels)} shared top-level options.")
+	fixture_parent = None
+	if not args.local:
+		try:
+			fixture_parent, _ = dropbox_test_root(root)
+			timing_file = fixture_parent / "JsonPit" / "timing.json5"
+			timing = loads_json5(timing_file.read_text(encoding="utf-8")) if timing_file.is_file() else {}
+		except (CloudUnavailable, PermissionError) as error:
+			print(f"SKIPPED directory-export parity: {error}")
+			return 0
+		command_timeout = max(30, 2 * timing.get("TicketDurationSeconds", 120) + 30)
+	with tempfile.TemporaryDirectory(prefix="raikeep-export-parity-", dir=fixture_parent) as temporary:
 		fixture = Path(temporary)
 		data = fixture / "data"
 		data.mkdir()

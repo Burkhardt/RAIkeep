@@ -1,6 +1,6 @@
-# Exact-ID reads in pits and umgodi
+# Item and collection reads in pits, jpit and umgodi
 
-**Decision accepted on 2026-12-08. C# implemented in the checkout. Python parity and analyzer verification are planned.**
+**Decision accepted on 2026-12-08. CR098 extends this decision for the 4.7.5 candidate.**
 
 Add `get <PitName> <ItemId> [--at <timestamp>] [--select <path>]` to
 C# `pits` and restore it to Python `umgodi` and its `jpit` entry point.
@@ -15,13 +15,14 @@ requires callers to handle a whole-pit array. Grep searches field values.
 History answers which fragments were recorded. Each serves a different need.
 Existing callers can keep using all three commands.
 
-The December 8 C# implementation uses the provisional spelling `--select`
-pending Rainer's naming decision. The ID already identifies
-the item and the option selects a value within it. `--filter` suggests a
-predicate over items. C# evaluates a single JSON path with Json.NET LINQ to
-JSON. Callers migrating a simple historical `get --jq '.Email'` can use
-`get --select '.Email'`. Callers using jq programs can pipe the JSON from
-`get` into jq.
+CR098 settles the public names. `--where` tests a condition against the
+materialized item at the requested time. `--select` then chooses the result fields. An exact ID and a predicate are
+mutually exclusive. Omitting both reads the collection. The C# implementation
+uses LINQ to JSON and Python evaluates the same grammar in process. Historical
+callers can translate `get --jq '.Email'` to `get --select Email`. For general
+jq programs, pipe the JSON output to jq in the shell. CR098 also retires the
+embedded jq option from grep and history. The provider report records the
+contract and verification. [4.7.5 provider report](RAIkeep_RELEASE_NOTES_v4.7.5.md)
 
 On 2026-12-08 Rainer recalled objecting to the pairing of `get` and `put`
 because it suggested a conventional CRUD workflow in which the caller reads,
