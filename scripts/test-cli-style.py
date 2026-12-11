@@ -11,7 +11,7 @@ import sys
 import tempfile
 from xml.sax.saxutils import escape
 
-from cloud_test_root import CloudUnavailable, dropbox_test_root
+from cloud_test_root import CloudUnavailable, data_test_root
 
 
 def command_help_rows(output: str) -> dict[str, str]:
@@ -149,7 +149,7 @@ Console.Write(JsonSerializer.Serialize(new {
 	fixture_parent = None
 	if not args.local:
 		try:
-			fixture_parent, _ = dropbox_test_root(root)
+			fixture_parent, _ = data_test_root(root)
 			timing_file = fixture_parent / "JsonPit" / "timing.json5"
 			timing = loads_json5(timing_file.read_text(encoding="utf-8")) if timing_file.is_file() else {}
 		except (CloudUnavailable, PermissionError) as error:

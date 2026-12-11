@@ -1,5 +1,19 @@
 # ImgSeeder Release Notes 4.x
 
+## 4.7.6
+
+- Release version: `4.7.6`
+- Coordination tag: `v4.7.6`
+
+### Highlights
+- ImgSeeder cloud destination tests now resolve the provider via Os.TestMediaCloud instead of Os.TestCloud.
+- The cloud destination case skips when TestMediaCloud is unset or its cloud root is unavailable.
+
+### Coordinated Dependencies
+- Aligned with RAIkeep synchronized `4.7.6` line.
+
+---
+
 ## 4.7.5
 
 - Release version: `4.7.5`

@@ -1,5 +1,18 @@
 # RaiUtils Release Notes 4.x
 
+## 4.7.6
+
+- Release version: `4.7.6`
+- Coordination tag: `v4.7.6`
+
+### Highlights
+- Participates in the coordinated 4.7.6 release.
+
+### Coordinated Dependencies
+- Aligned with RAIkeep synchronized `4.7.6` line.
+
+---
+
 ## 4.7.5
 
 - Release version: `4.7.5`

@@ -1,5 +1,20 @@
 # PitSeeder Release Notes 4.x
 
+## 4.7.6
+
+- Release version: `4.7.6`
+- Coordination tag: `v4.7.6`
+
+### Highlights
+- PitSeeder pit fixtures require an explicit TestDataCloud; legacy test-key fallback is removed per amended CR099 R1.3 and R3.
+- PitRootCloudResolutionTests now resolve the pit root under the configured TestDataCloud provider instead of an explicit cloud parameter.
+- Missing test roles cause the corresponding cloud fixtures to skip.
+
+### Coordinated Dependencies
+- Aligned with RAIkeep synchronized `4.7.6` line.
+
+---
+
 ## 4.7.5
 
 - Release version: `4.7.5`

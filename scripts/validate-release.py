@@ -20,7 +20,7 @@ import tomllib
 from pathlib import Path
 from typing import List, Tuple
 
-from cloud_test_root import CloudUnavailable, dropbox_test_root
+from cloud_test_root import CloudUnavailable, data_test_root
 
 # All 10 coordinated .NET child repositories in dependency order
 PACKAGE_REPOS = [
@@ -124,13 +124,13 @@ class ReleaseValidator:
 	def validate_cli_list_parity(self) -> None:
 		"""Exercises list --all against a run-owned TestCloud tenant."""
 		try:
-			root, settings = dropbox_test_root(self.root_dir)
+			root, settings = data_test_root(self.root_dir)
 		except CloudUnavailable as error:
 			print(f"SKIPPED pits/jpit list --all parity: {error}")
 			return
 		order = settings.get("DefaultCloudOrder", ["OneDrive", "Dropbox", "GoogleDrive", "ICloudDrive"])
-		if "Dropbox" not in order:
-			print("SKIPPED pits/jpit list --all parity: Dropbox is absent from DefaultCloudOrder")
+		if settings.get("TestDataCloud") not in order:
+			print("SKIPPED pits/jpit list --all parity: TestDataCloud provider is absent from DefaultCloudOrder")
 			return
 		with tempfile.TemporaryDirectory(prefix="RAIkeepTest-", dir=root) as temporary:
 			fixture = Path(temporary)
@@ -191,7 +191,7 @@ class ReleaseValidator:
 	def validate_cli_help_parity(self) -> None:
 		"""Exercises the conditional WWWA help block of both public CLIs."""
 		try:
-			root, _ = dropbox_test_root(self.root_dir)
+			root, _ = data_test_root(self.root_dir)
 		except CloudUnavailable as error:
 			print(f"SKIPPED pits/jpit WWWA help parity: {error}")
 			return
@@ -704,7 +704,7 @@ class ReleaseBumper:
 		path.write_text(updated, encoding="utf-8")
 		return True
 
-	def bump(self) -> bool:
+	def bump(self, *, versions_only: bool = False) -> bool:
 		v = self.target_version
 		major = v.split(".", 1)[0]
 		anchor = release_note_anchor(v)
@@ -720,6 +720,8 @@ class ReleaseBumper:
 		for target in self.manifest.get("targets", []):
 			rel_path = target["path"]
 			file_path = self.root_dir / rel_path
+			if versions_only and file_path.suffix.lower() in {".md", ".puml", ".svg"}:
+				continue
 			if not file_path.is_file():
 				print(f"  ⚠️ Warning: Target file {rel_path} does not exist. Skipping.")
 				continue
@@ -752,6 +754,24 @@ class ReleaseBumper:
 				changed_count += 1
 			else:
 				print(f"  ✔️ Up to date: {rel_path}")
+
+		# 4. Update current_version in manifest itself
+		print("Updating release manifest version...")
+		self.manifest["current_version"] = v
+		manifest_content = self.manifest_path.read_text(encoding="utf-8")
+		updated_manifest = re.sub(
+			r'("current_version"\s*:\s*")[^"]+("\s*,)',
+			rf"\g<1>{v}\g<2>",
+			manifest_content,
+			count=1,
+		)
+		if updated_manifest != manifest_content:
+			self.manifest_path.write_text(updated_manifest, encoding="utf-8")
+			print(f"  💾 Updated {self.manifest_path.name} current_version to {v}")
+		else:
+			print(f"  ✔️ {self.manifest_path.name} current_version is already {v}")
+		if versions_only:
+			return True
 
 		# 2. Ensure each submodule README identifies the current release. Preserve a
 		# concise Latest Version heading when a README has adopted that layout.
@@ -918,21 +938,7 @@ class ReleaseBumper:
 				print("  📝 Updated README.md current release links")
 				changed_count += 1
 
-		# 4. Update current_version in manifest itself
-		print("\n[4/4] Updating release manifest version...")
-		self.manifest["current_version"] = v
-		manifest_content = self.manifest_path.read_text(encoding="utf-8")
-		updated_manifest = re.sub(
-			r'("current_version"\s*:\s*")[^"]+("\s*,)',
-			rf"\g<1>{v}\g<2>",
-			manifest_content,
-			count=1,
-		)
-		if updated_manifest != manifest_content:
-			self.manifest_path.write_text(updated_manifest, encoding="utf-8")
-			print(f"  💾 Updated {self.manifest_path.name} current_version to {v}")
-		else:
-			print(f"  ✔️ {self.manifest_path.name} current_version is already {v}")
+
 		print(f"\n✨ Bump complete! ({changed_count} files touched/scaffolded)")
 		print("Now running release validation suite...\n")
 
@@ -967,7 +973,7 @@ def main():
 			print(f"Error: Invalid version format '{new_version}'. Expected semantic version like '4.5.10'")
 			sys.exit(1)
 		bumper = ReleaseBumper(root_dir, manifest_path, new_version)
-		success = bumper.bump()
+		success = bumper.bump(versions_only="--versions-only" in sys.argv[3:])
 		sys.exit(0 if success else 1)
 
 	version = sys.argv[1].lstrip("v")

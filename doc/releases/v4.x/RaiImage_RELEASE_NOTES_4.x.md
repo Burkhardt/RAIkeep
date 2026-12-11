@@ -1,5 +1,19 @@
 # RaiImage Release Notes 4.x
 
+## 4.7.6
+
+- Release version: `4.7.6`
+- Coordination tag: `v4.7.6`
+
+### Highlights
+- CR022 RaiImage pathname test now uses the configured TestMediaCloud provider and its cloud root instead of iterating legacy CloudDrive providers.
+- The test skips when TestMediaCloud is unset or its root does not exist.
+
+### Coordinated Dependencies
+- Aligned with RAIkeep synchronized `4.7.6` line.
+
+---
+
 ## 4.7.5
 
 - Release version: `4.7.5`

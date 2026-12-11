@@ -1,5 +1,20 @@
 # OsLib Release Notes 4.x
 
+## 4.7.6
+
+- Release version: `4.7.6`
+- Coordination tag: `v4.7.6`
+
+### Highlights
+- OsLib introduces four independent cloud roles: LiveDataCloud, LiveMediaCloud, TestDataCloud, and TestMediaCloud, with LiveDataCloud falling back to LiveCloud then DefaultCloudOrder.
+- Validation requires each active role to name a provider with a nonblank root; legacy TestCloud is ignored and stale LiveCloud is ignored when LiveDataCloud exists.
+- `Os.LiveDataCloud`, `Os.LiveMediaCloud`, `Os.TestDataCloud`, and `Os.TestMediaCloud` expose all four roles alongside existing `Os.LiveCloud`/`Os.TestCloud` aliases; a lone legacy `LiveCloud` declaration is aliased to `LiveDataCloud` on `Os.Config` for direct consumers.
+
+### Coordinated Dependencies
+- Aligned with RAIkeep synchronized `4.7.6` line.
+
+---
+
 ## 4.7.5
 
 - Release version: `4.7.5`

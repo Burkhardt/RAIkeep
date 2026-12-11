@@ -1,5 +1,20 @@
 # inqaba Release Notes 4.x
 
+## 4.7.6
+
+- Release version: `4.7.6`
+- Coordination tag: `v4.7.6`
+
+### Highlights
+- `InqConfig` resolves four independent cloud roles (`live_data_cloud`, `live_media_cloud`, `test_data_cloud`, `test_media_cloud`) with `live_cloud` and `test_cloud` retained as API aliases; legacy `TestCloud` is ignored in lookup and validation, and stale `LiveCloud` is ignored when `LiveDataCloud` exists.
+- Live data falls back to `LiveCloud` then the first entry in `DefaultCloudOrder`; missing live data raises a `ValueError`.
+- Test roles never inherit live providers and default to `None` when absent; invalid active role mappings raise `ValueError`.
+
+### Coordinated Dependencies
+- Aligned with RAIkeep synchronized `4.7.6` line.
+
+---
+
 ## 4.7.5
 
 - Release version: `4.7.5`

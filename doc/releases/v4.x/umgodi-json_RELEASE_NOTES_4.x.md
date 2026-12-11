@@ -1,5 +1,20 @@
 # umgodi-json Release Notes 4.x
 
+## 4.7.6
+
+- Release version: `4.7.6`
+- Coordination tag: `v4.7.6`
+
+### Highlights
+- umgodi-json 4.7.6 aligns with the coordinated RAIkeep 4.7.6 release and CR099 role-resolution changes.
+- Test roles now use the explicit `TestDataCloud` configuration; legacy `TestCloud` is ignored and test roles never inherit a live provider.
+- Cloud fixtures and preflight checks resolve the configured test data provider via `InqConfig.test_data_cloud` and `amafu list cloud <provider>`.
+
+### Coordinated Dependencies
+- Aligned with RAIkeep synchronized `4.7.6` line.
+
+---
+
 ## 4.7.5
 
 - Release version: `4.7.5`

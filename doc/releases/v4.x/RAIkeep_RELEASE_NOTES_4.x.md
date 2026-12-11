@@ -1,5 +1,20 @@
 # RAIkeep Release Notes 4.x
 
+## 4.7.6
+
+- Release version: `4.7.6`
+- Coordination tag: `v4.7.6`
+
+### Highlights
+- RAIkeep v4.7.6 accepts CR099 with Rainer’s December 10 amendment to legacy-key handling, superseding the test-key fallback and validation of ignored legacy declarations. [CR099 provider report](../../RAIkeep_RELEASE_NOTES_v4.7.6.md)
+- Role resolution now uses LiveDataCloud, LiveMediaCloud, TestDataCloud, and TestMediaCloud in precedence order; legacy TestCloud is ignored in lookup and validation, and a stale LiveCloud is ignored when LiveDataCloud exists.
+- amafu list supports live-data, live-media, test-data, and test-media role queries; unset optional roles exit with code 4 and empty stdout, while existing scripts using legacy test/live forms continue to resolve data roles.
+
+### Coordinated Dependencies
+- Aligned with RAIkeep synchronized `4.7.6` line.
+
+---
+
 ## 4.7.5
 
 - Release version: `4.7.5`

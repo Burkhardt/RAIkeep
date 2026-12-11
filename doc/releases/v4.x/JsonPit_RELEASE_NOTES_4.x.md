@@ -1,5 +1,20 @@
 # JsonPit Release Notes 4.x
 
+## 4.7.6
+
+- Release version: `4.7.6`
+- Coordination tag: `v4.7.6`
+
+### Highlights
+- JsonPit cloud fixtures now require an explicit TestDataCloud and no longer fall back to the legacy TestCloud or live provider.
+- The SSH fixture checks the peer's declared TestDataCloud before using its directory.
+- Missing test roles cause the corresponding cloud fixtures to skip.
+
+### Coordinated Dependencies
+- Aligned with RAIkeep synchronized `4.7.6` line.
+
+---
+
 ## 4.7.5
 
 - Release version: `4.7.5`
