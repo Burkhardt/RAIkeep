@@ -65,6 +65,8 @@ def git_output(repo: Path, *args: str) -> str:
 
 
 def is_version_only_change(repo: Path, rel_path: str) -> bool:
+	if rel_path.endswith(".csproj.lscache"):
+		return True
 	if rel_path in VERSION_ONLY_FILES or rel_path.endswith(".csproj") or rel_path.endswith("/__init__.py"):
 		diff = git_output(repo, "diff", "--unified=0", "--", rel_path)
 		changed_lines = [
@@ -253,7 +255,7 @@ def main() -> int:
 			f"--- Functional git diff for {name} ---\n{diff}\n\n"
 			"Produce 1-3 crisp factual highlight bullets for this component's 4.x release notes "
 			"and a 1-2 sentence readme_summary for this component's README current-release section. "
-			+ (f"For umbrella RAIkeep, include a link `[CR099 provider report](../../RAIkeep_RELEASE_NOTES_v{version}.md)` in the first bullet." if name == "RAIkeep" and provider_path.is_file() else "")
+			+ (f"For umbrella RAIkeep, include a link `[Provider report](../../RAIkeep_RELEASE_NOTES_v{version}.md)` in the first bullet." if name == "RAIkeep" and provider_path.is_file() else "")
 		)
 
 		try:

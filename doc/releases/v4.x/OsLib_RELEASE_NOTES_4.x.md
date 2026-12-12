@@ -1,5 +1,18 @@
 # OsLib Release Notes 4.x
 
+## 4.7.7
+
+- Release version: `4.7.7`
+- Coordination tag: `v4.7.7`
+
+### Highlights
+- Adds `RaiFile.WriteNewDurable(byte[] bytes)` to create immutable files exclusively (`FileMode.CreateNew`) and flush bytes to disk (`Flush(true)`) before returning, supporting CR100 write-ahead ChangeFile publication.
+
+### Coordinated Dependencies
+- Aligned with RAIkeep synchronized `4.7.7` line.
+
+---
+
 ## 4.7.6
 
 - Release version: `4.7.6`
@@ -368,7 +381,7 @@
 - Coordination tag: `v4.5.6`
 
 ### Highlights
-<!-- LLM / Author: summarize key architectural highlights and changes here -->
+- Participates in the coordinated 4.5.6 release.
 
 ### Coordinated Dependencies
 - Aligned with RAIkeep synchronized `4.5.6` line.

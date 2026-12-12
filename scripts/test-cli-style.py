@@ -11,7 +11,7 @@ import sys
 import tempfile
 from xml.sax.saxutils import escape
 
-from cloud_test_root import CloudUnavailable, data_test_root
+from cloud_test_root import CloudUnavailable, data_test_root, test_environment
 
 
 def command_help_rows(output: str) -> dict[str, str]:
@@ -36,7 +36,7 @@ def main() -> int:
 	root = Path(__file__).resolve().parent.parent
 	sources = [str(root / "umgodi-json"), str(root / "inqaba")]
 	sys.path[:0] = sources
-	environment = {**os.environ, "PYTHONPATH": os.pathsep.join(sources)}
+	environment = {**test_environment(), "PYTHONPATH": os.pathsep.join(sources)}
 	from umgodi import cli_style as style
 	from umgodi.icons import Icons
 	from inqaba.json5 import loads_json5
@@ -149,9 +149,15 @@ Console.Write(JsonSerializer.Serialize(new {
 	fixture_parent = None
 	if not args.local:
 		try:
-			fixture_parent, _ = data_test_root(root)
+			fixture_parent, settings = data_test_root(root)
 			timing_file = fixture_parent / "JsonPit" / "timing.json5"
-			timing = loads_json5(timing_file.read_text(encoding="utf-8")) if timing_file.is_file() else {}
+			try:
+				timing = loads_json5(timing_file.read_text(encoding="utf-8")) if timing_file.is_file() else {}
+			except PermissionError:
+				if sys.platform != "darwin":
+					raise
+				from umgodi._test_timing import read_timing
+				timing = read_timing(settings["TestDataCloud"], fixture_parent, Path.home() / ".config" / "RAIkeep.json5")
 		except (CloudUnavailable, PermissionError) as error:
 			print(f"SKIPPED directory-export parity: {error}")
 			return 0

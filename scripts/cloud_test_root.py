@@ -3,6 +3,14 @@ import os
 from pathlib import Path
 import runpy
 import subprocess
+import sys
+
+
+def test_environment() -> dict[str, str]:
+	env = os.environ.copy()
+	if sys.platform == "darwin":
+		env["RAIKEEP_TEST_ENGENHO_TIMING"] = "1"
+	return env
 
 
 class CloudUnavailable(Exception):

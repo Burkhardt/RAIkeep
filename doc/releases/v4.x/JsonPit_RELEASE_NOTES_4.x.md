@@ -1,5 +1,20 @@
 # JsonPit Release Notes 4.x
 
+## 4.7.7
+
+- Release version: `4.7.7`
+- Coordination tag: `v4.7.7`
+
+### Highlights
+- JsonPit 4.7.7 implements CR100 write-ahead publication: flagged cloud pits create, flush, and verify ordinary ChangeFiles for dirty fragments before acknowledging a save, with publication failure raising an error.
+- Multi-fragment saves use flat arrays with full SHA-256 filenames, capped at 256 rows and 262,144 UTF-8 bytes per file; single-fragment saves retain the existing four-digit checksum prefix representation.
+- ChangeFile validation now accepts nested fragment groups one level deep, requires nonempty arrays, and validates fragment Id, Deleted, and Modified fields; replay merges later groups into existing ID histories with idempotent identical revisions.
+
+### Coordinated Dependencies
+- Aligned with RAIkeep synchronized `4.7.7` line.
+
+---
+
 ## 4.7.6
 
 - Release version: `4.7.6`

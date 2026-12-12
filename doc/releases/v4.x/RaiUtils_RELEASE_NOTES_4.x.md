@@ -1,5 +1,20 @@
 # RaiUtils Release Notes 4.x
 
+## 4.7.7
+
+- Release version: `4.7.7`
+- Coordination tag: `v4.7.7`
+
+### Highlights
+- Added RaiException.cs and WordCase.cs source files with corresponding unit tests.
+- Updated project language service cache to version 2.3 with net10.0 target framework and NativeAOT, Pack, and SupportsHotReload capabilities.
+- Added raiguard.analyzer 4.6.7 analyzer reference and suppressed compiler warning 8002.
+
+### Coordinated Dependencies
+- Aligned with RAIkeep synchronized `4.7.7` line.
+
+---
+
 ## 4.7.6
 
 - Release version: `4.7.6`
@@ -357,7 +372,7 @@
 - Coordination tag: `v4.5.6`
 
 ### Highlights
-<!-- LLM / Author: summarize key architectural highlights and changes here -->
+- Participates in the coordinated 4.5.6 release.
 
 ### Coordinated Dependencies
 - Aligned with RAIkeep synchronized `4.5.6` line.

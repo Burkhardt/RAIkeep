@@ -1,5 +1,22 @@
 # PitSeeder Release Notes 4.x
 
+## 4.7.7
+
+- Release version: `4.7.7`
+- Coordination tag: `v4.7.7`
+
+### Highlights
+- Updated pits.csproj.lscache language service cache from version 1 to 2.3.
+- Added HelpSyntax.cs and ItemQuery.cs to the project file inventory.
+- Added raiguard.analyzer 4.6.7 analyzer reference and SDK analyzer config policy.
+- Added CrossPlatformExecutable, NativeAOT, Pack, and SupportsHotReload capabilities.
+- Updated .NET SDK path references from 10.0.102 to NETSDK and added nowarn 8002.
+
+### Coordinated Dependencies
+- Aligned with RAIkeep synchronized `4.7.7` line.
+
+---
+
 ## 4.7.6
 
 - Release version: `4.7.6`

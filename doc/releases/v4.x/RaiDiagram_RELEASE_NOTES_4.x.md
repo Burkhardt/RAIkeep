@@ -1,5 +1,18 @@
 # RaiDiagram Release Notes 4.x
 
+## 4.7.7
+
+- Release version: `4.7.7`
+- Coordination tag: `v4.7.7`
+
+### Highlights
+- Participates in the coordinated 4.7.7 release.
+
+### Coordinated Dependencies
+- Aligned with RAIkeep synchronized `4.7.7` line.
+
+---
+
 ## 4.7.6
 
 - Release version: `4.7.6`
@@ -358,7 +371,7 @@
 - Coordination tag: `v4.5.6`
 
 ### Highlights
-<!-- LLM / Author: summarize key architectural highlights and changes here -->
+- Participates in the coordinated 4.5.6 release.
 
 ### Coordinated Dependencies
 - Aligned with RAIkeep synchronized `4.5.6` line.

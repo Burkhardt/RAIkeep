@@ -1,5 +1,22 @@
 # umgodi-json Release Notes 4.x
 
+## 4.7.7
+
+- Release version: `4.7.7`
+- Coordination tag: `v4.7.7`
+
+### Highlights
+- Multi-fragment saves now publish flat ChangeFile arrays with full SHA-256 filenames, limited to 256 rows and 262,144 UTF-8 bytes per file, while single-item saves retain the prior [[fragment]] representation.
+- CR100 batch encoding validates entire files, defers invalid rows, and preserves batches after ticket loss without receipts or canonical persistence.
+- Nested and overlapping ChangeFile groups replay per-ID histories with newest-first ordering, idempotent repeated revisions, and preserved 100 ns timestamps.
+- Python flagged cloud writers retain unlimited history by default; explicit retention limits still apply.
+- New CR100 batch, nested history, and save-outcome tests cover byte limits, interruption, invalid input, exact ownership, and cross-engine history parity.
+
+### Coordinated Dependencies
+- Aligned with RAIkeep synchronized `4.7.7` line.
+
+---
+
 ## 4.7.6
 
 - Release version: `4.7.6`

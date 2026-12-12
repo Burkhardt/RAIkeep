@@ -20,7 +20,7 @@ import tomllib
 from pathlib import Path
 from typing import List, Tuple
 
-from cloud_test_root import CloudUnavailable, data_test_root
+from cloud_test_root import CloudUnavailable, data_test_root, test_environment
 
 # All 10 coordinated .NET child repositories in dependency order
 PACKAGE_REPOS = [
@@ -137,7 +137,7 @@ class ReleaseValidator:
 			tenant = fixture
 			source = tenant / "seed.json"
 			source.write_text('[{"Id":"ParitySample"}]', encoding="utf-8")
-			shared_env = os.environ.copy()
+			shared_env = test_environment()
 
 			seed = self.validate_command(
 				"pits local parity fixture seed",
@@ -201,7 +201,7 @@ class ReleaseValidator:
 			tenant.mkdir()
 			source = fixture / "seed.json"
 			source.write_text('[{"Id":"ParitySample"}]', encoding="utf-8")
-			shared_env = os.environ.copy()
+			shared_env = test_environment()
 			shared_env["NO_COLOR"] = "1"
 			test_env = shared_env.copy()
 			test_env["PYTHONPATH"] = os.pathsep.join(str(self.root_dir / repo) for repo in PYTHON_MODULES)

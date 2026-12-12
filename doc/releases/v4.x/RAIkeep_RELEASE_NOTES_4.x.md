@@ -1,5 +1,20 @@
 # RAIkeep Release Notes 4.x
 
+## 4.7.7
+
+- Release version: `4.7.7`
+- Coordination tag: `v4.7.7`
+
+### Highlights
+- RAIkeep v4.7.7 accepts CR100 with unified batched ChangeFiles and cross-engine parity. [CR100 provider report](../../RAIkeep_RELEASE_NOTES_v4.7.7.md)
+- JsonPit and umgodi-json create, flush and verify ordinary ChangeFiles for flagged cloud pits before acknowledging a save; publication failure raises an error.
+- Python flagged cloud writers retain unlimited history by default; explicit retention limits still apply.
+
+### Coordinated Dependencies
+- Aligned with RAIkeep synchronized `4.7.7` line.
+
+---
+
 ## 4.7.6
 
 - Release version: `4.7.6`
