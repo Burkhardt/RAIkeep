@@ -1,0 +1,972 @@
+{
+  "inventory": false,
+  "discovery_errors": {
+    "Themba/Dropbox": "Dropbox is absent from this host's Cloud mapping",
+    "Themba/GoogleDrive": "Configured root unavailable: /srv/ServerData/GDriveData",
+    "Themba/ICloudDrive": "ICloudDrive is absent from this host's Cloud mapping"
+  },
+  "rounds": 3,
+  "providers": [
+    "OneDrive",
+    "Dropbox",
+    "GoogleDrive",
+    "ICloudDrive"
+  ],
+  "routes": [
+    {
+      "provider": "OneDrive",
+      "writer": "Nkosikazi",
+      "reader": "Mzansi",
+      "samples": [
+        {
+          "kind": "flag",
+          "round": 1,
+          "bytes": 160,
+          "seconds": 14.930044000037014,
+          "write_s": 0.0004997500218451023
+        },
+        {
+          "kind": "delta",
+          "round": 1,
+          "bytes": 1024,
+          "seconds": 11.589955707779154,
+          "write_s": 0.0002454170025885105
+        },
+        {
+          "kind": "pit",
+          "round": 1,
+          "bytes": 262144,
+          "seconds": 11.18702487507835,
+          "write_s": 0.0017886250279843807
+        },
+        {
+          "kind": "pit-large",
+          "round": 1,
+          "bytes": 4194304,
+          "seconds": 11.137679999927059,
+          "write_s": 0.02370300004258752
+        },
+        {
+          "kind": "burst",
+          "round": 1,
+          "bytes": 16384,
+          "seconds": 24.68705412489362,
+          "write_s": 0.003493665950372815
+        },
+        {
+          "kind": "flag",
+          "round": 2,
+          "bytes": 160,
+          "seconds": 8.870196042116731,
+          "write_s": 0.0003363748546689749
+        },
+        {
+          "kind": "delta",
+          "round": 2,
+          "bytes": 1024,
+          "seconds": 11.293582291109487,
+          "write_s": 0.0003166669048368931
+        },
+        {
+          "kind": "pit",
+          "round": 2,
+          "bytes": 262144,
+          "seconds": 10.615912124980241,
+          "write_s": 0.0018584579229354858
+        },
+        {
+          "kind": "pit-large",
+          "round": 2,
+          "bytes": 4194304,
+          "seconds": 11.098253000061959,
+          "write_s": 0.02299849991686642
+        },
+        {
+          "kind": "burst",
+          "round": 2,
+          "bytes": 16384,
+          "seconds": 23.789709999924526,
+          "write_s": 0.003712124889716506
+        },
+        {
+          "kind": "flag",
+          "round": 3,
+          "bytes": 160,
+          "seconds": 9.191521917004138,
+          "write_s": 0.0002869581803679466
+        },
+        {
+          "kind": "delta",
+          "round": 3,
+          "bytes": 1024,
+          "seconds": 10.654055000049993,
+          "write_s": 0.00034937518648803234
+        },
+        {
+          "kind": "pit",
+          "round": 3,
+          "bytes": 262144,
+          "seconds": 10.945016541983932,
+          "write_s": 0.001666167052462697
+        },
+        {
+          "kind": "pit-large",
+          "round": 3,
+          "bytes": 4194304,
+          "seconds": 11.511643083998933,
+          "write_s": 0.02284158393740654
+        },
+        {
+          "kind": "burst",
+          "round": 3,
+          "bytes": 16384,
+          "seconds": 23.88854966685176,
+          "write_s": 0.0038129999302327633
+        }
+      ],
+      "directory": "RAIkeep-measure-c58029caf7ed42fc82cdf5c919d55477",
+      "stage": "round 3 burst",
+      "status": "ok"
+    },
+    {
+      "provider": "OneDrive",
+      "writer": "Mzansi",
+      "reader": "Nkosikazi",
+      "samples": [
+        {
+          "kind": "flag",
+          "round": 1,
+          "bytes": 160,
+          "seconds": 11.790280415909365,
+          "write_s": 0.0017471779137849808
+        },
+        {
+          "kind": "delta",
+          "round": 1,
+          "bytes": 1024,
+          "seconds": 12.130372583167627,
+          "write_s": 0.0012178909964859486
+        },
+        {
+          "kind": "pit",
+          "round": 1,
+          "bytes": 262144,
+          "seconds": 11.937536250101402,
+          "write_s": 0.00334894098341465
+        },
+        {
+          "kind": "pit-large",
+          "round": 1,
+          "bytes": 4194304,
+          "seconds": 13.817182125058025,
+          "write_s": 0.022102251881733537
+        },
+        {
+          "kind": "burst",
+          "round": 1,
+          "bytes": 16384,
+          "seconds": 24.22145054116845,
+          "write_s": 0.02013781387358904
+        },
+        {
+          "kind": "flag",
+          "round": 2,
+          "bytes": 160,
+          "seconds": 14.524079875089228,
+          "write_s": 0.0021194680593907833
+        },
+        {
+          "kind": "delta",
+          "round": 2,
+          "bytes": 1024,
+          "seconds": 12.727156333858147,
+          "write_s": 0.001219435129314661
+        },
+        {
+          "kind": "pit",
+          "round": 2,
+          "bytes": 262144,
+          "seconds": 15.304268667008728,
+          "write_s": 0.004014994949102402
+        },
+        {
+          "kind": "pit-large",
+          "round": 2,
+          "bytes": 4194304,
+          "seconds": 15.419189957901835,
+          "write_s": 0.023497374961152673
+        },
+        {
+          "kind": "burst",
+          "round": 2,
+          "bytes": 16384,
+          "seconds": 24.973530791932717,
+          "write_s": 0.017337063094601035
+        },
+        {
+          "kind": "flag",
+          "round": 3,
+          "bytes": 160,
+          "seconds": 14.67222166620195,
+          "write_s": 0.002313922857865691
+        },
+        {
+          "kind": "delta",
+          "round": 3,
+          "bytes": 1024,
+          "seconds": 14.324611667077988,
+          "write_s": 0.0014030388556420803
+        },
+        {
+          "kind": "pit",
+          "round": 3,
+          "bytes": 262144,
+          "seconds": 12.965943166986108,
+          "write_s": 0.004270595032721758
+        },
+        {
+          "kind": "pit-large",
+          "round": 3,
+          "bytes": 4194304,
+          "seconds": 14.669037125073373,
+          "write_s": 0.023731687106192112
+        },
+        {
+          "kind": "burst",
+          "round": 3,
+          "bytes": 16384,
+          "seconds": 25.589900125050917,
+          "write_s": 0.0182828928809613
+        }
+      ],
+      "directory": "RAIkeep-measure-5104940abd804b19a9f699748ce54964",
+      "stage": "round 3 burst",
+      "status": "failed",
+      "reason": "Command '['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=6', '--', 'rsb@Mzansi', 'python3 -']' timed out after 30 seconds"
+    },
+    {
+      "provider": "OneDrive",
+      "writer": "Nkosikazi",
+      "reader": "Themba",
+      "samples": [
+        {
+          "kind": "flag",
+          "round": 1,
+          "bytes": 160,
+          "seconds": 4.810582249891013,
+          "write_s": 0.00029983394779264927
+        },
+        {
+          "kind": "delta",
+          "round": 1,
+          "bytes": 1024,
+          "seconds": 3.464506583986804,
+          "write_s": 0.0003262499812990427
+        },
+        {
+          "kind": "pit",
+          "round": 1,
+          "bytes": 262144,
+          "seconds": 4.509078416973352,
+          "write_s": 0.0018949999939650297
+        },
+        {
+          "kind": "pit-large",
+          "round": 1,
+          "bytes": 4194304,
+          "seconds": 9.190943332854658,
+          "write_s": 0.02209212491288781
+        },
+        {
+          "kind": "burst",
+          "round": 1,
+          "bytes": 16384,
+          "seconds": 5.639259584015235,
+          "write_s": 0.0029691248200833797
+        },
+        {
+          "kind": "flag",
+          "round": 2,
+          "bytes": 160,
+          "seconds": 7.1468705830629915,
+          "write_s": 0.0003837910480797291
+        },
+        {
+          "kind": "delta",
+          "round": 2,
+          "bytes": 1024,
+          "seconds": 4.902952541830018,
+          "write_s": 0.00032470887526869774
+        },
+        {
+          "kind": "pit",
+          "round": 2,
+          "bytes": 262144,
+          "seconds": 8.988523916108534,
+          "write_s": 0.002112541114911437
+        },
+        {
+          "kind": "pit-large",
+          "round": 2,
+          "bytes": 4194304,
+          "seconds": 13.074119166936725,
+          "write_s": 0.021931290859356523
+        }
+      ],
+      "directory": "RAIkeep-measure-03f95c6f1ba14cd1b2cb29cb61cb5daa",
+      "stage": "round 2 burst",
+      "status": "failed",
+      "reason": "[Errno 5] Input/output error"
+    },
+    {
+      "provider": "OneDrive",
+      "writer": "Themba",
+      "reader": "Nkosikazi",
+      "samples": [
+        {
+          "kind": "flag",
+          "round": 1,
+          "bytes": 160,
+          "seconds": 11.4636923330836,
+          "write_s": 0.005845985026098788
+        },
+        {
+          "kind": "delta",
+          "round": 1,
+          "bytes": 1024,
+          "seconds": 5.024954542052001,
+          "write_s": 0.004483920056372881
+        },
+        {
+          "kind": "pit",
+          "round": 1,
+          "bytes": 262144,
+          "seconds": 4.913278749911115,
+          "write_s": 0.01578419702127576
+        },
+        {
+          "kind": "pit-large",
+          "round": 1,
+          "bytes": 4194304,
+          "seconds": 9.049018166027963,
+          "write_s": 0.06909962906502187
+        },
+        {
+          "kind": "burst",
+          "round": 1,
+          "bytes": 16384,
+          "seconds": 19.171124999877065,
+          "write_s": 0.15094858105294406
+        },
+        {
+          "kind": "flag",
+          "round": 2,
+          "bytes": 160,
+          "seconds": 6.589580000145361,
+          "write_s": 0.012357980944216251
+        },
+        {
+          "kind": "delta",
+          "round": 2,
+          "bytes": 1024,
+          "seconds": 5.062016125069931,
+          "write_s": 0.012249041930772364
+        },
+        {
+          "kind": "pit",
+          "round": 2,
+          "bytes": 262144,
+          "seconds": 6.848495667101815,
+          "write_s": 0.00845460791606456
+        },
+        {
+          "kind": "pit-large",
+          "round": 2,
+          "bytes": 4194304,
+          "seconds": 8.845998916076496,
+          "write_s": 0.07229228201322258
+        },
+        {
+          "kind": "burst",
+          "round": 2,
+          "bytes": 16384,
+          "seconds": 19.70653879106976,
+          "write_s": 0.08758924901485443
+        },
+        {
+          "kind": "flag",
+          "round": 3,
+          "bytes": 160,
+          "seconds": 8.871627792017534,
+          "write_s": 0.005886578932404518
+        },
+        {
+          "kind": "delta",
+          "round": 3,
+          "bytes": 1024,
+          "seconds": 7.388786250026897,
+          "write_s": 0.012585259042680264
+        },
+        {
+          "kind": "pit",
+          "round": 3,
+          "bytes": 262144,
+          "seconds": 8.783082792069763,
+          "write_s": 0.016854392015375197
+        },
+        {
+          "kind": "pit-large",
+          "round": 3,
+          "bytes": 4194304,
+          "seconds": 9.224207958905026,
+          "write_s": 0.08039958495646715
+        },
+        {
+          "kind": "burst",
+          "round": 3,
+          "bytes": 16384,
+          "seconds": 18.796550791943446,
+          "write_s": 0.10786125902086496
+        }
+      ],
+      "directory": "RAIkeep-measure-b908365bdb4b4bb29181ad34a717d2e4",
+      "stage": "round 3 burst",
+      "status": "ok"
+    },
+    {
+      "provider": "Dropbox",
+      "writer": "Nkosikazi",
+      "reader": "Mzansi",
+      "samples": [
+        {
+          "kind": "flag",
+          "round": 1,
+          "bytes": 160,
+          "seconds": 3.194540665950626,
+          "write_s": 0.0006486661732196808
+        },
+        {
+          "kind": "delta",
+          "round": 1,
+          "bytes": 1024,
+          "seconds": 2.848574874922633,
+          "write_s": 0.0006742498371750116
+        },
+        {
+          "kind": "pit",
+          "round": 1,
+          "bytes": 262144,
+          "seconds": 30.765838749939576,
+          "write_s": 0.0017840000800788403
+        },
+        {
+          "kind": "pit-large",
+          "round": 1,
+          "bytes": 4194304,
+          "seconds": 31.83168475003913,
+          "write_s": 0.02279675006866455
+        },
+        {
+          "kind": "burst",
+          "round": 1,
+          "bytes": 16384,
+          "seconds": 36.57440208387561,
+          "write_s": 0.0031489168759435415
+        },
+        {
+          "kind": "flag",
+          "round": 2,
+          "bytes": 160,
+          "seconds": 22.945744457887486,
+          "write_s": 0.0003282909747213125
+        },
+        {
+          "kind": "delta",
+          "round": 2,
+          "bytes": 1024,
+          "seconds": 27.636147791985422,
+          "write_s": 0.0009520831517875195
+        },
+        {
+          "kind": "pit",
+          "round": 2,
+          "bytes": 262144,
+          "seconds": 29.17390533303842,
+          "write_s": 0.0016373749822378159
+        },
+        {
+          "kind": "pit-large",
+          "round": 2,
+          "bytes": 4194304,
+          "seconds": 31.04173891688697,
+          "write_s": 0.022187332855537534
+        },
+        {
+          "kind": "burst",
+          "round": 2,
+          "bytes": 16384,
+          "seconds": 36.81274070800282,
+          "write_s": 0.0022007920779287815
+        },
+        {
+          "kind": "flag",
+          "round": 3,
+          "bytes": 160,
+          "seconds": 23.897511250106618,
+          "write_s": 0.00033787498250603676
+        },
+        {
+          "kind": "delta",
+          "round": 3,
+          "bytes": 1024,
+          "seconds": 28.873378416989,
+          "write_s": 0.0003677918575704098
+        },
+        {
+          "kind": "pit",
+          "round": 3,
+          "bytes": 262144,
+          "seconds": 30.959090000018477,
+          "write_s": 0.0019027499947696924
+        },
+        {
+          "kind": "pit-large",
+          "round": 3,
+          "bytes": 4194304,
+          "seconds": 29.29429120803252,
+          "write_s": 0.022716624895110726
+        },
+        {
+          "kind": "burst",
+          "round": 3,
+          "bytes": 16384,
+          "seconds": 38.22089133388363,
+          "write_s": 0.0036746251862496138
+        }
+      ],
+      "directory": "RAIkeep-measure-e92770834fac4d888f5c1af8942948ec",
+      "stage": "round 3 burst",
+      "status": "ok"
+    },
+    {
+      "provider": "Dropbox",
+      "writer": "Mzansi",
+      "reader": "Nkosikazi",
+      "samples": [],
+      "directory": "RAIkeep-measure-741fd156858c49859889e8128d30a244",
+      "stage": "round 1 flag",
+      "status": "failed",
+      "reason": "[Errno 1] Operation not permitted: '/Users/RSB/.CloudStorage/Dropbox/RAIkeep-measure-741fd156858c49859889e8128d30a244/Master.flag'"
+    },
+    {
+      "provider": "Dropbox",
+      "writer": "Nkosikazi",
+      "reader": "Themba",
+      "samples": [],
+      "status": "unavailable",
+      "reason": "Themba: Dropbox is absent from this host's Cloud mapping"
+    },
+    {
+      "provider": "Dropbox",
+      "writer": "Themba",
+      "reader": "Nkosikazi",
+      "samples": [],
+      "status": "unavailable",
+      "reason": "Themba: Dropbox is absent from this host's Cloud mapping"
+    },
+    {
+      "provider": "GoogleDrive",
+      "writer": "Nkosikazi",
+      "reader": "Mzansi",
+      "samples": [
+        {
+          "kind": "flag",
+          "round": 1,
+          "bytes": 160,
+          "seconds": 32.02089291694574,
+          "write_s": 0.0006521670147776604
+        },
+        {
+          "kind": "delta",
+          "round": 1,
+          "bytes": 1024,
+          "seconds": 36.407264332985505,
+          "write_s": 0.000635041855275631
+        },
+        {
+          "kind": "pit",
+          "round": 1,
+          "bytes": 262144,
+          "seconds": 30.128831417066976,
+          "write_s": 0.0017209169454872608
+        },
+        {
+          "kind": "pit-large",
+          "round": 1,
+          "bytes": 4194304,
+          "seconds": 29.76722408318892,
+          "write_s": 0.02253666613250971
+        },
+        {
+          "kind": "burst",
+          "round": 1,
+          "bytes": 16384,
+          "seconds": 35.19975804188289,
+          "write_s": 0.0029460000805556774
+        },
+        {
+          "kind": "flag",
+          "round": 2,
+          "bytes": 160,
+          "seconds": 23.820155499968678,
+          "write_s": 0.0003354158252477646
+        },
+        {
+          "kind": "delta",
+          "round": 2,
+          "bytes": 1024,
+          "seconds": 29.774620125070214,
+          "write_s": 0.00026291701942682266
+        },
+        {
+          "kind": "pit",
+          "round": 2,
+          "bytes": 262144,
+          "seconds": 29.948209333000705,
+          "write_s": 0.0016846670769155025
+        },
+        {
+          "kind": "pit-large",
+          "round": 2,
+          "bytes": 4194304,
+          "seconds": 30.32901820889674,
+          "write_s": 0.02501791692338884
+        },
+        {
+          "kind": "burst",
+          "round": 2,
+          "bytes": 16384,
+          "seconds": 35.150538166984916,
+          "write_s": 0.0021465420722961426
+        },
+        {
+          "kind": "flag",
+          "round": 3,
+          "bytes": 160,
+          "seconds": 25.990990040823817,
+          "write_s": 0.00021545798517763615
+        },
+        {
+          "kind": "delta",
+          "round": 3,
+          "bytes": 1024,
+          "seconds": 29.73206958291121,
+          "write_s": 0.0003096659202128649
+        },
+        {
+          "kind": "pit",
+          "round": 3,
+          "bytes": 262144,
+          "seconds": 29.95582545781508,
+          "write_s": 0.0017980840057134628
+        },
+        {
+          "kind": "pit-large",
+          "round": 3,
+          "bytes": 4194304,
+          "seconds": 30.33162675006315,
+          "write_s": 0.022097333101555705
+        },
+        {
+          "kind": "burst",
+          "round": 3,
+          "bytes": 16384,
+          "seconds": 34.85971379210241,
+          "write_s": 0.002539917128160596
+        }
+      ],
+      "directory": "RAIkeep-measure-5b33c27dd8ff4203a218121d29c143d2",
+      "stage": "round 3 burst",
+      "status": "ok"
+    },
+    {
+      "provider": "GoogleDrive",
+      "writer": "Mzansi",
+      "reader": "Nkosikazi",
+      "samples": [
+        {
+          "kind": "flag",
+          "round": 1,
+          "bytes": 160,
+          "seconds": 11.124288083054125,
+          "write_s": 0.0014460498932749033
+        },
+        {
+          "kind": "delta",
+          "round": 1,
+          "bytes": 1024,
+          "seconds": 14.918798500206321,
+          "write_s": 0.0011857410427182913
+        },
+        {
+          "kind": "pit",
+          "round": 1,
+          "bytes": 262144,
+          "seconds": 13.131499624811113,
+          "write_s": 0.003050911007449031
+        },
+        {
+          "kind": "pit-large",
+          "round": 1,
+          "bytes": 4194304,
+          "seconds": 15.068722500000149,
+          "write_s": 0.022034739144146442
+        },
+        {
+          "kind": "burst",
+          "round": 1,
+          "bytes": 16384,
+          "seconds": 21.273784375051036,
+          "write_s": 0.018054972169920802
+        },
+        {
+          "kind": "flag",
+          "round": 2,
+          "bytes": 160,
+          "seconds": 13.590982374968007,
+          "write_s": 0.001914390828460455
+        },
+        {
+          "kind": "delta",
+          "round": 2,
+          "bytes": 1024,
+          "seconds": 13.249907792080194,
+          "write_s": 0.0015387951862066984
+        },
+        {
+          "kind": "pit",
+          "round": 2,
+          "bytes": 262144,
+          "seconds": 14.997450332855806,
+          "write_s": 0.004029101924970746
+        },
+        {
+          "kind": "pit-large",
+          "round": 2,
+          "bytes": 4194304,
+          "seconds": 15.415485374862328,
+          "write_s": 0.02412846894003451
+        },
+        {
+          "kind": "burst",
+          "round": 2,
+          "bytes": 16384,
+          "seconds": 16.98525150003843,
+          "write_s": 0.01633948413655162
+        },
+        {
+          "kind": "flag",
+          "round": 3,
+          "bytes": 160,
+          "seconds": 15.709852208849043,
+          "write_s": 0.002107145031914115
+        },
+        {
+          "kind": "delta",
+          "round": 3,
+          "bytes": 1024,
+          "seconds": 12.938281833194196,
+          "write_s": 0.002139887074008584
+        },
+        {
+          "kind": "pit",
+          "round": 3,
+          "bytes": 262144,
+          "seconds": 15.250695417169482,
+          "write_s": 0.003665046999230981
+        },
+        {
+          "kind": "pit-large",
+          "round": 3,
+          "bytes": 4194304,
+          "seconds": 15.230484916828573,
+          "write_s": 0.024716996122151613
+        },
+        {
+          "kind": "burst",
+          "round": 3,
+          "bytes": 16384,
+          "seconds": 19.27581833396107,
+          "write_s": 0.017372186994180083
+        }
+      ],
+      "directory": "RAIkeep-measure-cdcdc8ac49ac4be29aae31c09479aade",
+      "stage": "round 3 burst",
+      "status": "ok"
+    },
+    {
+      "provider": "GoogleDrive",
+      "writer": "Nkosikazi",
+      "reader": "Themba",
+      "samples": [],
+      "status": "unavailable",
+      "reason": "Themba: Configured root unavailable: /srv/ServerData/GDriveData"
+    },
+    {
+      "provider": "GoogleDrive",
+      "writer": "Themba",
+      "reader": "Nkosikazi",
+      "samples": [],
+      "status": "unavailable",
+      "reason": "Themba: Configured root unavailable: /srv/ServerData/GDriveData"
+    },
+    {
+      "provider": "ICloudDrive",
+      "writer": "Nkosikazi",
+      "reader": "Mzansi",
+      "samples": [
+        {
+          "kind": "flag",
+          "round": 1,
+          "bytes": 160,
+          "seconds": 18.92664087493904,
+          "write_s": 0.0003471248783171177
+        },
+        {
+          "kind": "delta",
+          "round": 1,
+          "bytes": 1024,
+          "seconds": 28.9272944170516,
+          "write_s": 0.0006971671245992184
+        },
+        {
+          "kind": "pit",
+          "round": 1,
+          "bytes": 262144,
+          "seconds": 39.273274916922674,
+          "write_s": 0.0018963750917464495
+        },
+        {
+          "kind": "pit-large",
+          "round": 1,
+          "bytes": 4194304,
+          "seconds": 28.952209666138515,
+          "write_s": 0.022382750175893307
+        },
+        {
+          "kind": "burst",
+          "round": 1,
+          "bytes": 16384,
+          "seconds": 21.281696500023827,
+          "write_s": 0.0045839580707252026
+        },
+        {
+          "kind": "flag",
+          "round": 2,
+          "bytes": 160,
+          "seconds": 30.97186450008303,
+          "write_s": 0.0007691248320043087
+        },
+        {
+          "kind": "delta",
+          "round": 2,
+          "bytes": 1024,
+          "seconds": 14.935623166849837,
+          "write_s": 0.0003752501215785742
+        },
+        {
+          "kind": "pit",
+          "round": 2,
+          "bytes": 262144,
+          "seconds": 7.283320625079796,
+          "write_s": 0.0018533330876380205
+        },
+        {
+          "kind": "pit-large",
+          "round": 2,
+          "bytes": 4194304,
+          "seconds": 43.14486366696656,
+          "write_s": 0.02231675013899803
+        },
+        {
+          "kind": "burst",
+          "round": 2,
+          "bytes": 16384,
+          "seconds": 26.963539083022624,
+          "write_s": 0.003430624958127737
+        },
+        {
+          "kind": "flag",
+          "round": 3,
+          "bytes": 160,
+          "seconds": 7.302283165976405,
+          "write_s": 0.0009435000829398632
+        },
+        {
+          "kind": "delta",
+          "round": 3,
+          "bytes": 1024,
+          "seconds": 24.98445645906031,
+          "write_s": 0.0003945829812437296
+        },
+        {
+          "kind": "pit",
+          "round": 3,
+          "bytes": 262144,
+          "seconds": 35.00572529202327,
+          "write_s": 0.0022120000794529915
+        },
+        {
+          "kind": "pit-large",
+          "round": 3,
+          "bytes": 4194304,
+          "seconds": 29.33103883313015,
+          "write_s": 0.02256570803001523
+        },
+        {
+          "kind": "burst",
+          "round": 3,
+          "bytes": 16384,
+          "seconds": 25.138801000081003,
+          "write_s": 0.003487749956548214
+        }
+      ],
+      "directory": "RAIkeep-measure-b7847b4a812f44ceaf1fc73f2aa0c785",
+      "stage": "round 3 burst",
+      "status": "ok"
+    },
+    {
+      "provider": "ICloudDrive",
+      "writer": "Mzansi",
+      "reader": "Nkosikazi",
+      "samples": [],
+      "directory": "RAIkeep-measure-9eae15301505464893f90ced07dd0753",
+      "stage": "round 1 flag",
+      "status": "failed",
+      "reason": "Content missing or stale: Master.flag"
+    },
+    {
+      "provider": "ICloudDrive",
+      "writer": "Nkosikazi",
+      "reader": "Themba",
+      "samples": [],
+      "status": "unavailable",
+      "reason": "Themba: ICloudDrive is absent from this host's Cloud mapping"
+    },
+    {
+      "provider": "ICloudDrive",
+      "writer": "Themba",
+      "reader": "Nkosikazi",
+      "samples": [],
+      "status": "unavailable",
+      "reason": "Themba: ICloudDrive is absent from this host's Cloud mapping"
+    }
+  ],
+  "test_cloud": "Dropbox",
+  "live_cloud": "OneDrive",
+  "timeout": 90,
+  "poll": 2,
+  "pit_kib": 256,
+  "large_pit_kib": 4096,
+  "burst": 16
+}
