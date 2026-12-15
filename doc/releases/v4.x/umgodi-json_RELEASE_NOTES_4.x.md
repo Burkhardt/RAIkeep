@@ -1,5 +1,20 @@
 # umgodi-json Release Notes 4.x
 
+## 4.8.0
+
+- Release version: `4.8.0`
+- Coordination tag: `v4.8.0`
+
+### Highlights
+- Added `get --without <RevisionId>` for detached previews excluding specified revisions, with `--json` output support.
+- Added `history --revisions --json` exposing fragment status and full `r1-` SHA-256 IDs.
+- Added `revoke` and `reinstate` commands for immutable whole-revision decisions with required nonblank reasons.
+
+### Coordinated Dependencies
+- Aligned with RAIkeep synchronized `4.8.0` line.
+
+---
+
 ## 4.7.7
 
 - Release version: `4.7.7`

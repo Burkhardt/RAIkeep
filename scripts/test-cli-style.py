@@ -138,7 +138,7 @@ Console.Write(JsonSerializer.Serialize(new {
 			if isinstance(result.get(key), str):
 				result[key] = datetime.fromisoformat(result[key].replace("Z", "+00:00")).astimezone(timezone.utc).isoformat()
 		return result
-	verbs = ["get", "grep", "history", "list", "seed", "export", "delete-item", "delete-property", "maintain", "audit"]
+	verbs = ["revoke", "reinstate", "get", "grep", "history", "list", "seed", "export", "delete-item", "delete-property", "maintain", "audit"]
 	for verb in verbs:
 		csharp = command_help_rows(invoke([*pits_command, verb, "-n", "-h"]))
 		python = command_help_rows(invoke([*python_command, verb, "-n", "-h"]))

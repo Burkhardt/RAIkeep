@@ -1,5 +1,21 @@
 # RAIkeep Release Notes 4.x
 
+## 4.8.0
+
+- Release version: `4.8.0`
+- Coordination tag: `v4.8.0`
+
+### Highlights
+- RAIkeep v4.8.0 accepts CR101 for revision preview, revocation and reinstatement. [Provider report](../../RAIkeep_RELEASE_NOTES_v4.8.0.md)
+- history --revisions --json exposes each original fragment, its status and full r1- SHA-256 ID; get --without supports detached previews within a single named pit.
+- revoke and reinstate append immutable decisions with a reason; audit retains superseded decisions and the latest UTC tick wins per target.
+- CLI style checks now cover revoke and reinstate alongside 12 existing commands.
+
+### Coordinated Dependencies
+- Aligned with RAIkeep synchronized `4.8.0` line.
+
+---
+
 ## 4.7.7
 
 - Release version: `4.7.7`

@@ -1,5 +1,20 @@
 # JsonPit Release Notes 4.x
 
+## 4.8.0
+
+- Release version: `4.8.0`
+- Coordination tag: `v4.8.0`
+
+### Highlights
+- JsonPit 4.8.0 introduces CR101 revision decisions: revoke and reinstate append immutable decisions with ID, action, item, target, UTC time, and process identity, while original fragments remain intact.
+- History parsing now uses ReadHistories and supports a versioned JsonPit/4.8 envelope with Format and Histories when decisions are enabled or activating.
+- GetWithout and Preview provide detached read-only previews that exclude revoked and requested revisions within an inclusive time cutoff without mutating pit state.
+
+### Coordinated Dependencies
+- Aligned with RAIkeep synchronized `4.8.0` line.
+
+---
+
 ## 4.7.7
 
 - Release version: `4.7.7`

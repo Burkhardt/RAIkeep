@@ -1,5 +1,20 @@
 # vikela Release Notes 4.x
 
+## 4.8.0
+
+- Release version: `4.8.0`
+- Coordination tag: `v4.8.0`
+
+### Highlights
+- vikela static analyzer now flags RAI011 when detaching previews via `pit.preview(...)` or `pit.get_without(...)` and resubmitting them to `pit.add`, including extracting an item from an indexed collection preview.
+- Analyzer treats `preview` as returning a detached collection and `get_without` as returning a detached value, while `collection.values()` passes the receiver through unchanged.
+- Version bumped to `4.8.0` in `vikela/__version__` and `pyproject.toml`, with launch-in-lockstep test updated accordingly.
+
+### Coordinated Dependencies
+- Aligned with RAIkeep synchronized `4.8.0` line.
+
+---
+
 ## 4.7.7
 
 - Release version: `4.7.7`

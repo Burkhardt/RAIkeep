@@ -1,5 +1,20 @@
 # PitSeeder Release Notes 4.x
 
+## 4.8.0
+
+- Release version: `4.8.0`
+- Coordination tag: `v4.8.0`
+
+### Highlights
+- Added `revoke` and `reinstate` commands for recording whole-revision decisions with a required reason.
+- Extended `get` with repeatable `--without <RevisionId>` and `--json`; extended `history` with `--revisions` and `--json`.
+- Updated CLI version to `pits v4.8.0` and registered `revoke` and `reinstate` as recognized commands.
+
+### Coordinated Dependencies
+- Aligned with RAIkeep synchronized `4.8.0` line.
+
+---
+
 ## 4.7.7
 
 - Release version: `4.7.7`

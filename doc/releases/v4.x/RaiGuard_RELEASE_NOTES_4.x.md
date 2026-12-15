@@ -1,5 +1,21 @@
 # RaiGuard Release Notes 4.x
 
+## 4.8.0
+
+- Release version: `4.8.0`
+- Coordination tag: `v4.8.0`
+
+### Highlights
+- RAI011 now flags detached previews submitted to Add, including extracting an item from an indexed collection preview.
+- RAI021 now recognizes all four CR099 cloud role properties (`LiveDataCloud`, `LiveMediaCloud`, `TestDataCloud`, `TestMediaCloud`) alongside legacy aliases.
+- PitMutationAnalysis recognizes the Preview method as returning a collection of detached values and GetWithout as detached.
+- New test cases cover GetWithout and indexed Preview values resubmitted through Add.
+
+### Coordinated Dependencies
+- Aligned with RAIkeep synchronized `4.8.0` line.
+
+---
+
 ## 4.7.7
 
 - Release version: `4.7.7`
