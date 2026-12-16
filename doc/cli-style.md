@@ -160,6 +160,10 @@ as part of a style change.
 After a local `dotnet build RAIkeep.slnx`, preview one tool with
 `env -u NO_COLOR bash scripts/preview-cli-help.sh pits` (substitute `iorg`,
 `raid`, `rail`, `amafu`, `cava`, `bitola` or `jpit`). Pass `all` to display each tool in turn.
+For command help use `bash scripts/preview-cli-help.sh cava get -h`.
+The same syntax works for `pits`, `umgodi`, `jpit` and `bitola check`.
+The preview always requests help and rejects extra command arguments so
+that previewing a write command cannot change a pit.
 The preview uses local builds and the Python checkout. For TypeScript, build
 Lastro first and install it locally in both CLI packages before building them.
 

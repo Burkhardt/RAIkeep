@@ -173,6 +173,9 @@ console.log(JSON.stringify({
 		tail = ([verb] if verb else []) + ["-n", "-h"]
 		expected_help = invoke([*pits_command, *tail]).replace("Usage: pits ", "Usage: cava ").replace("  pits ", "  cava ")
 		rendered_help = invoke([*cava, *tail])
+		help_args = [verb, "-h"] if verb else ["-h"]
+		preview = invoke(["bash", str(root / "scripts/preview-cli-help.sh"), "cava", *help_args])
+		assert preview == "\ncava local help preview\n\n" + invoke([*cava, *help_args]), verb
 		if expected_help != rendered_help:
 			raise AssertionError("".join(difflib.unified_diff(
 				expected_help.splitlines(True), rendered_help.splitlines(True), fromfile="pits", tofile="cava")))
