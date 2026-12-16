@@ -434,6 +434,10 @@ class ReleaseValidator:
 			if pits_built:
 				if self.validate_command("CLI theme and export parity", [sys.executable, "scripts/test-cli-style.py"], env=test_env):
 					self.validate_command("CR102 shared pit and CLI behavior", [sys.executable, "tests/cr102/parity.py", "--debug-build"], env=test_env)
+					self.validate_command("CR102 twelve-command CLI contract", [
+						sys.executable, "-m", "pytest", "-q", "tests/cr102/test_cli_contract.py",
+						"tests/cr102/test_quartet_patch.py",
+					], env=test_env)
 			if pits_built:
 				with tempfile.TemporaryDirectory(prefix="raikeep-oslib-contracts-") as temporary:
 					if self.validate_command("OsLibCore documentation pack", ["dotnet", "pack", "OsLib/OsLib.csproj", "--configuration", "Debug", "--no-build", "--no-restore", "--nologo", "--output", temporary]):

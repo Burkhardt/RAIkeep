@@ -41,6 +41,16 @@ cleanup logic. Actual elapsed grace and cloud ticket behavior remain open.
 The TypeScript claim guard is process coordination for Cava writers only.
 Mixed-engine contention and crash recovery need explicit verification.
 
+### Local command contract
+
+The [quartet patch decision and runnable regression](CR102_Quartet_Seed_and_Strict_Patch.md)
+show why strict seed targets one pit. The [migration notes](DECISION_CR102_Native_TypeScript.md#command-validation-and-audit-retention)
+cover Python option parsing, missing deletes, event archival and clean JSON export.
+Release validation runs the [twelve-command suite](../tests/cr102/test_cli_contract.py)
+against pits, umgodi, jpit and cava using separate local roots. It checks
+successful writes, rejected operations, projected reads and archive recovery.
+This suite does not exercise live cloud propagation.
+
 ### Required CLI checks
 
 Lastro supplies CliHelpStyle to Cava and Bitola. Release validation now
@@ -137,3 +147,12 @@ The Python sequence suite requires explicit opt-in. It was skipped.
 The .NET count already includes the 215 analyzer and rail tests. Two existing
 RAI015 warnings remain in OsLib CloudRoleTests. Bitola found no violations
 in the three TypeScript package source directories.
+
+### Local CLI verification
+
+The local contract run passed 54 tests and 16 subtests across the three
+engines. The dedicated strict-patch example uses four existing IDs, one
+per pit. The [timing decision](DECISION_CR102_Native_TypeScript.md#local-ticket-timing)
+documents process cooldown and the limits of the concurrency coverage.
+The same 50-test subset with six workers took 162.11 seconds before the
+Python local-wait correction and 10.16 seconds afterward on this host.

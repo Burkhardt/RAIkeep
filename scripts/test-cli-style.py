@@ -183,8 +183,7 @@ console.log(JSON.stringify({
 	for verb in verbs:
 		csharp = command_help_rows(invoke([*pits_command, verb, "-n", "-h"]))
 		python = command_help_rows(invoke([*python_command, verb, "-n", "-h"]))
-		# pits also accepts the top-level version switch after a verb.
-		assert csharp.keys() - {"-v, --version"} == python.keys(), (verb, csharp.keys() ^ python.keys())
+		assert csharp.keys() == python.keys(), (verb, csharp.keys() ^ python.keys())
 		assert "--jq" not in " ".join(csharp), verb
 	print(f"Help parity passed for {len(verbs)} commands and {len(labels)} shared top-level options.")
 	fixture_parent = None

@@ -94,3 +94,39 @@ The three implementations reject list --json. Python retains argparse's
 usage status 2 and the others use 1. Check deletion status and read the pit
 for state rather than parsing the human confirmation. The Cava candidate
 now follows pits for deletion text and rejects --json on deletion.
+
+## Command validation and audit retention
+
+Use the [single-pit strict patch decision and executable example](CR102_Quartet_Seed_and_Strict_Patch.md)
+when migrating early Cava scripts. Supply all four named JSON5 files for ordinary
+quartet imports. Use stdin only with a named pit. Scope revision exclusions to
+one pit and use the seed exit status for imports. Cava rejects JSON output on
+seed, invalid providers, empty property paths and nonpositive pruning intervals.
+Accepting ignored switches would make successful exit codes misleading.
+
+For umgodi and jpit, spell options in full or use documented aliases. Prefix
+abbreviations can change meaning when new options appear. Use --window for
+writes and omit it on list. Both entry points now accept --version after a verb.
+A missing or deleted item gives a failed delete without writing a tombstone.
+pits keeps its banner out of export --json so callers can decode stdout directly.
+
+Python now implements the advertised maintain --archive-events behavior.
+Preview without --apply. With --apply, only retire loose files after verifying
+the archived bytes and rechecking the source. Reuse matching entries after an
+interrupted run. Preserve loose evidence on a corrupt or conflicting archive.
+This keeps audit history accessible across engines and avoids silent loss.
+
+## Local ticket timing
+
+Python used the default 15-second flag interval plus 5 seconds of buffer for
+each local save. It also treated a different local process on the same host
+as the previous writer. Following pits, local claims now return immediately
+after acquiring the ticket. The previous process still observes cooldown.
+Cloud writers retain the machine cooldown and propagation delay. Disabling
+tickets for local writes would leave concurrent processes unprotected.
+
+Python and Cava use exclusive creation of .cava-claim around local ticket
+acquisition. C# still uses its named mutex. The tests cover successive
+processes and a competing held ticket. They do not establish simultaneous
+mixed-runtime claim serialization. An interrupted process can leave the
+exclusive file behind, in which case writers using it fall back to ChangeFiles.
