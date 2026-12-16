@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Verify C#/Python ANSI parity and shared pits/jpit help options using local builds."""
+"""Verify C#/Python/TypeScript ANSI parity and shared pits/jpit/cava help options using local builds."""
 import argparse
+import difflib
 from datetime import datetime, timezone
 import json
 import os
@@ -41,6 +42,20 @@ def main() -> int:
 	from umgodi.icons import Icons
 	from inqaba.json5 import loads_json5
 
+	for package in ("lastro", "cava-json", "bitola"):
+		folder = root / package
+		modules = folder / "node_modules"
+		meta = json.loads((folder / "package.json").read_text())
+		needs_install = any(not (modules / name).exists() for name in meta["dependencies"] | meta["devDependencies"])
+		if package == "lastro":
+			if needs_install:
+				subprocess.run(["npm", "ci", "--ignore-scripts"], cwd=folder, check=True, timeout=120)
+		elif needs_install or (modules / "@raikeep/lastro").resolve() != (root / "lastro").resolve():
+			subprocess.run(["npm", "install", "--ignore-scripts", "--no-save", "--no-audit", "--no-fund",
+				str(root / "lastro")], cwd=folder, check=True, timeout=120)
+		subprocess.run(["npm", "test"], cwd=folder, check=True, timeout=90)
+	cava = ["node", str(root / "cava-json/dist/cli.js")]
+	bitola = ["node", str(root / "bitola/dist/cli.js")]
 	assembly = root / "OsLib/bin/Debug/net10.0/OsLib.dll"
 	if not assembly.is_file():
 		parser.error("Build RAIkeep.slnx before running this check.")
@@ -88,6 +103,21 @@ Console.Write(JsonSerializer.Serialize(new {
 		}
 		assert actual == expected, "C# and Python help styles differ"
 
+		node = subprocess.run(["node", "--input-type=module", "-e", """
+import {CliHelpStyle} from './lastro/dist/index.js';
+import {readFileSync} from 'node:fs';
+const {cases,providers}=JSON.parse(readFileSync(0,'utf8'));
+const style=new CliHelpStyle(true,120);
+console.log(JSON.stringify({
+ syntax:cases.map(s=>style.syntax(s)),banner:style.banner("\uea74 CLI (v1.2.3)"),
+ cloud:style.cloudOptions(providers),
+ rows:style.rows([["-c, --cloud","\uea83","",providers],["--patch","\uea74","alias for --id-exists"]])
+}));
+"""], cwd=root, input=json.dumps(dict(cases=cases,providers=providers)),capture_output=True,text=True,check=True)
+		rendered=json.loads(node.stdout)
+		for key in actual:
+			assert actual[key]==rendered[key], (key,actual[key],rendered[key])
+
 	# Inspect the real executable headings, not only the shared formatter probe.
 	# No install or mutating command is involved; machine output remains separate.
 	cli_paths = ["Amafu/amafu", "PitSeeder/pits", "ImgSeeder", "RaidSeeder/raid", "RaiGuard/rail"]
@@ -95,7 +125,7 @@ Console.Write(JsonSerializer.Serialize(new {
 	commands = [["dotnet", str(root / path / "bin/Debug/net10.0" / f"{assembly}.dll")]
 		for path, assembly in zip(cli_paths, cli_assemblies)]
 	commands.append([sys.executable, "-m", "umgodi.cli"])
-	for command in commands:
+	for command in [*commands, cava, bitola]:
 		result = subprocess.run([*command, "-h"], cwd=root, env=environment,
 			capture_output=True, text=True, check=True, timeout=30)
 		top, heading, bottom = result.stdout.splitlines()[:3]
@@ -139,6 +169,14 @@ Console.Write(JsonSerializer.Serialize(new {
 				result[key] = datetime.fromisoformat(result[key].replace("Z", "+00:00")).astimezone(timezone.utc).isoformat()
 		return result
 	verbs = ["revoke", "reinstate", "get", "grep", "history", "list", "seed", "export", "delete-item", "delete-property", "maintain", "audit"]
+	for verb in ["", *verbs]:
+		tail = ([verb] if verb else []) + ["-n", "-h"]
+		expected_help = invoke([*pits_command, *tail]).replace("Usage: pits ", "Usage: cava ").replace("  pits ", "  cava ")
+		rendered_help = invoke([*cava, *tail])
+		if expected_help != rendered_help:
+			raise AssertionError("".join(difflib.unified_diff(
+				expected_help.splitlines(True), rendered_help.splitlines(True), fromfile="pits", tofile="cava")))
+	assert "--stdin" in invoke([*bitola, "check", "-n", "-h"])
 	for verb in verbs:
 		csharp = command_help_rows(invoke([*pits_command, verb, "-n", "-h"]))
 		python = command_help_rows(invoke([*python_command, verb, "-n", "-h"]))
@@ -178,13 +216,13 @@ Console.Write(JsonSerializer.Serialize(new {
 		for index, target in enumerate([["Person"], ["--wwwa"], ["Person", "--at", "2030-01-01T02:00:00+02:00"]]):
 			name = "wwwa" if "--wwwa" in target else "Person"
 			actual = []
-			for implementation, command in [("csharp", pits_command), ("python", python_command)]:
+			for implementation, command in [("csharp", pits_command), ("python", python_command), ("typescript", cava)]:
 				destination = fixture / f"{implementation}-{index}"
 				invoke([*command, "export", *target, "-r", str(data), "--out-dir", str(destination), "-n"])
 				document = json.loads((destination / f"{name}.json").read_text(encoding="utf-8-sig"))
 				if "_export" in document: document["_export"].pop("exported")
 				actual.append(normalize(document))
-			assert actual[0] == actual[1], f"Directory-export parity differs for {target}:\npits: {actual[0]!r}\njpit: {actual[1]!r}"
+			assert actual[0] == actual[1] == actual[2], f"Directory-export parity differs for {target}:\npits: {actual[0]!r}\njpit: {actual[1]!r}\ncava: {actual[2]!r}"
 	print(f"CLI parity passed: {len(cases)} syntax cases, banner, cloud badges, rows, {len(labels)} shared options, and 3 directory exports.")
 	return 0
 

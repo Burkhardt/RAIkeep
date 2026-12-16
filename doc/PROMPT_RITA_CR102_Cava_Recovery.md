@@ -1,0 +1,28 @@
+# Engenho handoff for CR102 AC-4
+
+Rita, please extend the existing CR091 runner to include the 4.9.0 Cava
+candidate with matched C# and Python builds. Run once when the candidate
+is ready and retain the receipt. Reuse it while binaries, data, timing and
+server setup are unchanged.
+
+1. Verify both Themba and Ixhiba explicitly select DropboxData as
+   TestDataCloud. Record tool hashes, node roles and effective timing.
+   Stop if either role is missing or mismatched. Leave configuration alone.
+2. Use a unique disposable pit on that drive. Exercise both directions,
+   including a Cava master and a Cava non-master. Reproduce the competing
+   canonical snapshots from Gate 5. Record every acknowledged ID and
+   revision, plus a repeated ID in a batch and a CR101 decision on a
+   disposable activated pit. Retain evidence of pre-acknowledgement batches.
+3. Require convergence in all three engines. Verify pure reads create no
+   flags. Check CR091 ticket, event and maintenance gates, including
+   maintenance under 30 seconds. Record conflict copies without deleting them.
+4. Let real receipts age for at least ten minutes, then apply maintenance
+   and allow both hosts to settle. Check zero pending changes and receipts.
+   Independently inspect each canonical file without ChangeFile replay.
+   Compare IDs, histories and decision outcomes to the acknowledgement log.
+5. Return the receipt and per-host totals to the custodian. Preserve failure
+   evidence and clean only the run's own directory on success.
+
+For release integration, support the three npm entries and dispatch
+`publish-npm.yml` with release_ref `v4.9.0` only after approval. Lastro
+must be indexed before Cava and Bitola install their exact Lastro dependency.

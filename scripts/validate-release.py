@@ -411,7 +411,7 @@ class ReleaseValidator:
 
 		# 3. Python tests and cross-runtime CLI discovery/help parity
 		if self.run_external_checks:
-			print("\n[3/7] Running Python tests and pits/jpit list/help parity...")
+			print("\n[3/7] Running Python tests and pits/jpit/cava CLI parity...")
 			self.validate_command("CLI style source parity", [sys.executable, "scripts/sync-cli-style.py", "--check"])
 			self.validate_command("Trusted Publishing workflow and release-ref checks", [sys.executable, "scripts/test-trusted-publishing.py"])
 			self.validate_command("Retired release-chain guard", ["bash", "scripts/test-retired-release-chain.sh"])
@@ -432,7 +432,8 @@ class ReleaseValidator:
 			for repo in PYTHON_MODULES:
 				self.validate_command(f"{repo} tests", [sys.executable, "-u", "-m", "pytest", f"{repo}/tests", "-v", "-rs"], env=test_env, stream=True)
 			if pits_built:
-				self.validate_command("CLI theme and export parity", [sys.executable, "scripts/test-cli-style.py"], env=test_env)
+				if self.validate_command("CLI theme and export parity", [sys.executable, "scripts/test-cli-style.py"], env=test_env):
+					self.validate_command("CR102 shared pit and CLI behavior", [sys.executable, "tests/cr102/parity.py", "--debug-build"], env=test_env)
 			if pits_built:
 				with tempfile.TemporaryDirectory(prefix="raikeep-oslib-contracts-") as temporary:
 					if self.validate_command("OsLibCore documentation pack", ["dotnet", "pack", "OsLib/OsLib.csproj", "--configuration", "Debug", "--no-build", "--no-restore", "--nologo", "--output", temporary]):

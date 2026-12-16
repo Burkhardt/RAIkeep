@@ -1,7 +1,7 @@
 {
 	"$schema": "./release-manifest.schema.json",
 	"name": "RAIkeep",
-	"current_version": "4.8.0",
+	"current_version": "4.9.0",
 	"packages": [
 		{
 			"name": "Amafu",
@@ -116,6 +116,39 @@
 			"extraPackages": [
 				"raiguard.analyzer"
 			]
+		},
+		{
+			"name": "lastro",
+			"packageJson": "lastro/package.json",
+			"packageId": "@raikeep/lastro",
+			"type": "npm",
+			"workflow": "publish-npm.yml",
+			"repo": "Burkhardt/lastro",
+			"dispatch": true
+		},
+		{
+			"name": "cava-json",
+			"packageJson": "cava-json/package.json",
+			"packageId": "@raikeep/cava-json",
+			"type": "npm",
+			"workflow": "publish-npm.yml",
+			"repo": "Burkhardt/cava-json",
+			"dispatch": true,
+			"dependencies": [
+				"lastro"
+			]
+		},
+		{
+			"name": "bitola",
+			"packageJson": "bitola/package.json",
+			"packageId": "@raikeep/bitola",
+			"type": "npm",
+			"workflow": "publish-npm.yml",
+			"repo": "Burkhardt/bitola",
+			"dispatch": true,
+			"dependencies": [
+				"lastro"
+			]
 		}
 	],
 	"release_notes": [
@@ -135,6 +168,108 @@
 		"doc/releases/v{major}.x/vikela_RELEASE_NOTES_{major}.x.md"
 	],
 	"targets": [
+		{
+			"path": "lastro/README.md",
+			"description": "Scoped npm install and Deno import versions",
+			"replacements": [
+				{
+					"pattern": "(?<=@raikeep/lastro@)\\d+\\.\\d+\\.\\d+(?![\\d-])",
+					"replacement": "{version}"
+				}
+			]
+		},
+		{
+			"path": "cava-json/README.md",
+			"description": "Scoped npm install and Deno import versions",
+			"replacements": [
+				{
+					"pattern": "(?<=@raikeep/cava-json@)\\d+\\.\\d+\\.\\d+(?![\\d-])",
+					"replacement": "{version}"
+				},
+				{
+					"pattern": "(?<=@raikeep/lastro@)\\d+\\.\\d+\\.\\d+(?![\\d-])",
+					"replacement": "{version}"
+				}
+			]
+		},
+		{
+			"path": "bitola/README.md",
+			"description": "Scoped npm install and Deno import versions",
+			"replacements": [
+				{
+					"pattern": "(?<=@raikeep/bitola@)\\d+\\.\\d+\\.\\d+(?![\\d-])",
+					"replacement": "{version}"
+				}
+			]
+		},
+		{
+			"path": "lastro/package.json",
+			"description": "npm release metadata",
+			"replacements": [
+				{
+					"pattern": "(?<=\"version\": \")\\d+\\.\\d+\\.\\d+",
+					"replacement": "{version}"
+				}
+			]
+		},
+		{
+			"path": "lastro/package-lock.json",
+			"description": "npm lockfile root version",
+			"replacements": [
+				{
+					"pattern": "(?m)(?<=  \"name\": \"@raikeep/lastro\",\\n  \"version\": \")\\d+\\.\\d+\\.\\d+|(?<=      \"name\": \"@raikeep/lastro\",\\n      \"version\": \")\\d+\\.\\d+\\.\\d+",
+					"replacement": "{version}"
+				}
+			]
+		},
+		{
+			"path": "cava-json/package.json",
+			"description": "npm release metadata",
+			"replacements": [
+				{
+					"pattern": "(?<=\"version\": \")\\d+\\.\\d+\\.\\d+",
+					"replacement": "{version}"
+				},
+				{
+					"pattern": "(?<=\"@raikeep/lastro\": \")\\d+\\.\\d+\\.\\d+",
+					"replacement": "{version}"
+				}
+			]
+		},
+		{
+			"path": "cava-json/src/version.ts",
+			"description": "CLI version",
+			"replacements": [
+				{
+					"pattern": "(?<=version = \")\\d+\\.\\d+\\.\\d+",
+					"replacement": "{version}"
+				}
+			]
+		},
+		{
+			"path": "bitola/package.json",
+			"description": "npm release metadata",
+			"replacements": [
+				{
+					"pattern": "(?<=\"version\": \")\\d+\\.\\d+\\.\\d+",
+					"replacement": "{version}"
+				},
+				{
+					"pattern": "(?<=\"@raikeep/lastro\": \")\\d+\\.\\d+\\.\\d+",
+					"replacement": "{version}"
+				}
+			]
+		},
+		{
+			"path": "bitola/src/version.ts",
+			"description": "CLI version",
+			"replacements": [
+				{
+					"pattern": "(?<=version = \")\\d+\\.\\d+\\.\\d+",
+					"replacement": "{version}"
+				}
+			]
+		},
 		{
 			"path": "README.md",
 			"description": "Umbrella release-chain invocation",

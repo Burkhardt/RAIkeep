@@ -1,0 +1,131 @@
+# Release Notes: RAIkeep v4.9.0 candidate
+
+Provider report for [AIA CR102](https://github.com/Burkhardt/AIA/blob/b7a6a64/doc/CR102_AIA_to_RAIkeep_ItemTree_Resolver_and_Bitola_TypeScript_Guard.md),
+accepted at `dc2b069` with clarifications at `b7a6a64` and the [npm scope amendment](https://github.com/Burkhardt/AIA/commit/092b5cd) at `092b5cd`. **Under verification.**
+The [CLI decision](DECISION_CR102_Native_TypeScript.md) describes migration,
+the two new executables and why the proposed resolver subprocess was dropped.
+
+## 1. Lastro naming and storage identity
+
+**R1–R2, AC-1.** Native TypeScript handles parsing, composition, rendition
+paths and read-only ambiguity checks. An explicit storage ID stays separate
+from the filename fields. The shared fixture checks eight directory cases,
+seven filenames and six invalid IDs. C# and TypeScript exercise NFC, NFD,
+multi-codepoint graphemes, album sidecars, dotted IDs and structured media.
+For Show_201 the C# test compares two possible homes and Lastro reports
+ambiguity. No directory relocation is implied.
+
+## 2. Lastro paths and configuration
+
+**R1–R2, AC-2.** Lastro exports Os, RaiBasePath, RaiPath, RaiRelPath,
+ItemTreePath, RaiFile, TextFile, ItemTreeTextFile, ImageFile and ImageTreeFile.
+CR099 recognizes legacy LiveCloud only in the absence of LiveDataCloud.
+Neither test role defaults to live. Tests read the active configuration.
+Exclusive creation flushes the new file. Text replacement flushes a sibling
+temporary file before rename. Tests verify collision refusal and preservation
+of the old snapshot on failure. Four Lastro tests passed on Node.
+
+## 3. Cava persistence
+
+**R3, AC-3.** Native JsonPitBase, Pit, PitFile, PitItem, PitItems, PitSaveResult
+and PitTiming support sparse writes, read-only queries, revision decisions
+and maintenance. Cava implements all twelve command names documented by pits.
+The [interface decision](DECISION_CR102_Native_TypeScript.md#shared-cli-presentation-and-command-compatibility)
+covers aliases, the two meanings of -e and migration for scripted callers. No external pit executable runs inside the engine.
+
+Seven engine tests passed on both Node and Deno. They cover identity vectors,
+sparse edits, detached reads, historical projection, nested history, competing
+master evidence, a disappearing canonical file and 1,200 changes in five
+batches. Expired receipt timestamps in a disposable local fixture exercise
+cleanup logic. Actual elapsed grace and cloud ticket behavior remain open.
+The TypeScript claim guard is process coordination for Cava writers only.
+Mixed-engine contention and crash recovery need explicit verification.
+
+### Required CLI checks
+
+Lastro supplies CliHelpStyle to Cava and Bitola. Release validation now
+requires the Node suites, ANSI comparison with OsLib, matching redirected
+help for all twelve commands and the top-level screen, thirteen shared
+options, three export fixtures and local cross-engine behavior. The local
+checks passed, including fourteen syntax cases, a Bitola stdin check in
+the compiled macOS binary, and Cava ZIP archive replay by all four CLIs.
+The published bootstrap packages predate this interface. Live cloud
+maintenance, unusual legacy files and other binary targets remain unverified.
+
+## 4. Cross-engine recovery
+
+**R5, AC-4 remains open.** Run `.release-venv/bin/python tests/cr102/parity.py`
+after building Release pits and the npm packages. Cava, pits and jpit wrote
+one shared local pit. All four CLI entry points agreed on projection, audit
+history, revision exclusion, revocation and reinstatement. First activation
+was refused without opt-in. Flat and nested A1, B1, A2 ChangeFiles preserved
+both A revisions, including the earlier time projection. Directory contents
+and bytes were unchanged by reads.
+
+[Rita's Engenho handoff](PROMPT_RITA_CR102_Cava_Recovery.md) specifies the
+remaining Themba ↔ Ixhiba evidence on DropboxData. Require both canonical
+files to contain every acknowledged change after real grace and cleanup,
+with zero pending files. No two-host result is claimed.
+
+## 5. Bitola, RaiGuard and Vikela
+
+**R4, AC-5–AC-7.** Bitola exposes a Deno lint plugin and a standalone
+checker. RAI024 warns on ItemTree surgery. RAI025 covers recognizable direct
+pit access in all three languages. Exceptions need a local, reviewed reason.
+Use the standalone threshold during E1–E6 migration.
+
+Thirteen Bitola Node tests passed, including positive and negative expressions,
+UTF-16 ranges and stdin. The native macOS arm64 binary returned JSON for
+Monaco. RaiGuard and rail passed 215 tests and Vikela passed 145. A separate
+Python guardrail scan still reports 118 findings identical to its baseline.
+The checks are static patterns and cannot resolve every dynamic filename.
+
+## 6. Packaging and outstanding release work
+
+**R6, AC-8 remains open.** The manifest lists 16 packages.
+The public npm packages are `@raikeep/lastro`, `@raikeep/cava-json` and
+`@raikeep/bitola`. Cava and Bitola depend on the matching scoped Lastro version.
+Use scoped imports and retain the existing `cava` and `bitola` commands.
+Working public preview archives use `0.0.0-bootstrap.0` separately from the
+release. An offline installation verified filename parsing, local pit save
+and reopen, both CLI versions and Bitola stdin diagnostics. The original
+metadata-only archives are withdrawn from the publishing instructions. Run
+`python3 tests/cr102/packaging.py` for badge, version, dependency and
+workflow checks. The three candidate npm packs installed together offline
+and both executables reported 4.9.0. The SVG assets stay in GitHub.
+The initial public commits below predate the local CLI changes.
+All nine GitHub-hosted SVGs match the local files. The umbrella submodule
+pointers require coordinated publication. No consumer repository was changed.
+
+| Component | GitHub commit | Candidate |
+| --- | --- | --- |
+| Lastro | [5dd97a9](https://github.com/Burkhardt/lastro/commit/5dd97a9fe9e5e4e9b786ec796a5eedb511c11de2) | 4.9.0 |
+| Cava | [6f02880](https://github.com/Burkhardt/cava-json/commit/6f02880faf39169bca30aa156f8f525445abbc42) | 4.9.0 |
+| Bitola | [ef9d61b](https://github.com/Burkhardt/bitola/commit/ef9d61b6653838312e94437dacdb8d31ff87467f) | 4.9.0 |
+
+On December 16, npm reported no pending stages. All three public bootstrap
+checksums matched the tested archives. A fresh registry install with
+`@bootstrap` verified both CLI versions. During this check `latest` still
+resolved to npm's `0.0.0-stage` placeholder. Use the explicit preview tag
+until the coordinated release. The updated READMEs ship with the next pack.
+
+Before release, verify [Trusted Publishing](CR102_NPM_SETUP.md), the GitHub
+binary matrix and Engenho dispatch and indexing. Lastro must precede Cava.
+Coordinate the other 13 version bumps from 4.8.0 and full release validation
+with Nemo after acceptance. No 4.9.0 release tag or final acceptance is claimed.
+
+### Local regression evidence
+
+| Scope | Passed | Skipped | Failed |
+| --- | ---: | ---: | ---: |
+| .NET Release, 11 projects excluding CloudEffect, Integration and SSH | 1,379 | 0 | 0 |
+| inqaba | 31 | 0 | 0 |
+| umgodi-json, four workers | 273 | 1 | 0 |
+| vikela | 145 | 0 | 0 |
+| Node, three packages | 28 | 0 | 0 |
+| Deno, same Cava engine tests | 7 | 0 | 0 |
+
+The Python sequence suite requires explicit opt-in. It was skipped.
+The .NET count already includes the 215 analyzer and rail tests. Two existing
+RAI015 warnings remain in OsLib CloudRoleTests. Bitola found no violations
+in the three TypeScript package source directories.

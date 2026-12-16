@@ -1,0 +1,79 @@
+# Native TypeScript tools for CR102
+
+Accepted design for 4.9.0, following AIA CR102 at `dc2b069`. This replaces
+the proposed `iorg resolve` subprocess bridge. Calling a CLI per path would add
+startup cost and require a .NET installation on every Deno node. Native
+libraries let a single activity handle many files. Shared fixtures and
+cross-engine replay tests are the cost of keeping three implementations aligned.
+
+## Storage identity
+
+Pass the known storage ID to Lastro. For `Show_201.mp4`, a structured
+parse gives Show and number 201. A legacy storage ID of Show_201 still
+selects Show_201/Show_201. Use `auditIdentity` to surface competing homes
+when no ID is confirmed. Resolve the ambiguity before moving any media.
+
+## Cava
+
+The new `cava` executable ships with `cava-json`. Existing `pits`, `umgodi`
+and `jpit` callers keep their commands. Cava follows the C# additive model.
+Use `seed` or `add` with a sparse payload. Use `--patch` for existing IDs only.
+A separate set, put or upsert verb could encourage replacing a stale full
+record and losing concurrent changes. Read projections never imply a write.
+Keep existing CLI calls for operations outside the candidate's help.
+
+```sh
+cava get Driver Max --select Address.Zip --json
+cava get Driver --where "Address.Zip == '8001'" --select Id,Email --json
+cava history Driver Max --revisions --json
+```
+
+`--without` previews a full revision exclusion. Use the complete revision ID
+and a reason for `revoke` and `reinstate`. First activation requires the
+CR101 fleet upgrade and explicit opt-in. No automatic migration.
+
+## Bitola
+
+Use `bitola check --json src` for CI or
+`bitola check --json --stdin --filename ActivityScript.ts` for Monaco.
+Both use the same syntax analysis as the Deno lint plugin. The JSON object
+contains tool, version, ok and diagnostics. Each diagnostic carries file,
+ruleId, severity, message, suggestion, line, column, endLine and endColumn.
+Positions are one-based UTF-16 with exclusive ends. The standalone command
+exits 0 on success, 1 on gated findings and 2 on invocation errors.
+
+RAI024 warns on manual ItemTree operations. Replace E1–E6 with Lastro,
+then enable `--fail-on warning`. RAI025 flags direct pit access and gates
+the standalone checker by default. Migrate to Cava. A preceding
+`// bitola-ignore RAI025 -- reason` documents a narrow exception. Review
+exceptions in the storage layer. The Deno lint runner has its own exit
+policy, so use the standalone threshold for warning-only adoption.
+
+## Shared CLI presentation and command compatibility
+
+For 4.9.0, use PitSeeder's command semantics and OsLib's CliHelpStyle as the
+reference for Cava. Compare Python independently. A separate short usage
+screen made existing operations hard to discover. Calling a .NET executable
+for help would require a second runtime. Lastro now exports CliHelpStyle so
+both Cava and Bitola render banners, options, glyphs and syntax natively.
+Bitola's lint plugin remains independent of terminal presentation.
+
+Cava supports list, get, seed, export, grep, history, revoke, reinstate,
+audit, delete-property, delete-item and maintain. Use the verb first.
+The aliases ls, add, del-prop and del remain available. Use -r or --pitroot
+for an explicit local path and -c for a configured cloud. Supply both for
+a tenant within a cloud. An ambiguous write target is rejected. Existing
+--root and --require-existing calls still work. Use grep -e for regex
+and export --out-dir for files. The global -e still denotes export.
+Use --json in scripts and -n to suppress the heading for people. Use
+--apply only when maintenance should change files. The CLI retains -w
+process activity without retaining authority over the master ticket.
+
+Bitola keeps the bare --version response and adds -v for the named version.
+Its --json diagnostic contract and exit codes remain unchanged. Use
+bitola check -n to omit the new heading in text logs.
+
+The release validator runs the native package tests, checks every Cava help
+screen against pits, compares shared Python rows, and checks exports and
+shared pit behavior. A help match alone cannot establish command correctness.
+The fleet recovery criterion remains with Engenho.

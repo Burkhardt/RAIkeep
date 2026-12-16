@@ -37,3 +37,12 @@
 [submodule "umgodi-json"]
 	path = umgodi-json
 	url = https://github.com/Burkhardt/umgodi-json.git
+[submodule "lastro"]
+	path = lastro
+	url = https://github.com/Burkhardt/lastro.git
+[submodule "cava-json"]
+	path = cava-json
+	url = https://github.com/Burkhardt/cava-json.git
+[submodule "bitola"]
+	path = bitola
+	url = https://github.com/Burkhardt/bitola.git

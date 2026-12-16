@@ -1,7 +1,8 @@
 # RAIkeep CLI style
 
 This is the help-screen contract for `pits`, `iorg`, `raid`, `rail`, `amafu`,
-and the Python `jpit` / `jsonpit` entry points. The approved pits preview is
+the TypeScript `cava` and `bitola` commands, and the Python `umgodi`, `jpit` and
+`jsonpit` entry points. The approved pits preview is
 the reference. Help formatting must not change command behavior or machine output.
 
 ## Layout
@@ -158,11 +159,11 @@ as part of a style change.
 
 After a local `dotnet build RAIkeep.slnx`, preview one tool with
 `env -u NO_COLOR bash scripts/preview-cli-help.sh pits` (substitute `iorg`,
-`raid`, `rail`, `amafu`, or `jpit`). Pass `all` to display each tool in turn.
-The preview runs local binaries and the Python checkout; it does not install
-tools or run the release chain.
+`raid`, `rail`, `amafu`, `cava`, `bitola` or `jpit`). Pass `all` to display each tool in turn.
+The preview uses local builds and the Python checkout. For TypeScript, build
+Lastro first and install it locally in both CLI packages before building them.
 
-Run `python3 scripts/test-cli-style.py` to compare C# and Python ANSI output
+Run `python3 scripts/test-cli-style.py` to compare C#, Python and TypeScript ANSI output
 byte-for-byte for common syntax, banners, cloud badges, and aligned rows, and to
 compare their shared option rows in actual redirected help. The release validator
 also checks that the two C# formatter source copies remain identical.
