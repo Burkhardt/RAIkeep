@@ -77,3 +77,20 @@ The release validator runs the native package tests, checks every Cava help
 screen against pits, compares shared Python rows, and checks exports and
 shared pit behavior. A help match alone cannot establish command correctness.
 The fleet recovery criterion remains with Engenho.
+
+## Repeat writes and local command results
+
+Follow JsonPit's AppendFragment for live writes. Compare the incoming
+fragment with the latest fragment while ignoring Modified. Comparing the
+entire projected item would change sparse update semantics. Historical
+replay still preserves distinct timestamps. Cava reports source entry
+counts after saving and lists unchanged IDs on debug stderr.
+
+Scripts should check for nonzero status before interpreting grep JSON.
+A missing pit and a valid search with zero matches previously both produced
+an empty array in Cava. Only the latter succeeds now. Use list -al for
+local discovery. The local path takes precedence over the all-cloud heading.
+The three implementations reject list --json. Python retains argparse's
+usage status 2 and the others use 1. Check deletion status and read the pit
+for state rather than parsing the human confirmation. The Cava candidate
+now follows pits for deletion text and rejects --json on deletion.

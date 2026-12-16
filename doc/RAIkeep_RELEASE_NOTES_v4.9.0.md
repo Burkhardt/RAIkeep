@@ -52,6 +52,14 @@ the compiled macOS binary, and Cava ZIP archive replay by all four CLIs.
 The published bootstrap packages predate this interface. Live cloud
 maintenance, unusual legacy files and other binary targets remain unverified.
 
+The [local CLI contract](DECISION_CR102_Native_TypeScript.md#repeat-writes-and-local-command-results)
+has matching C#, Python and TypeScript regression cases. Cava now suppresses
+an identical latest fragment on repeat seed and reports written and unchanged
+counts. A missing grep target fails. An existing pit with no matches returns
+an empty array. Local bundled listings identify the directory in all engines.
+The tests also cover scalar reads, invalid query combinations, unsupported
+list output, history length and deletion. Both Python entry points run the case.
+
 ## 4. Cross-engine recovery
 
 **R5, AC-4 remains open.** Run `.release-venv/bin/python tests/cr102/parity.py`
@@ -122,7 +130,7 @@ with Nemo after acceptance. No 4.9.0 release tag or final acceptance is claimed.
 | inqaba | 31 | 0 | 0 |
 | umgodi-json, four workers | 273 | 1 | 0 |
 | vikela | 145 | 0 | 0 |
-| Node, three packages | 28 | 0 | 0 |
+| Node, three packages | 30 | 0 | 0 |
 | Deno, same Cava engine tests | 7 | 0 | 0 |
 
 The Python sequence suite requires explicit opt-in. It was skipped.

@@ -420,9 +420,9 @@ class ReleaseValidator:
 			test_env = os.environ.copy()
 			test_env["PYTHONPATH"] = os.pathsep.join(str(self.root_dir / repo) for repo in PYTHON_MODULES)
 			test_env.setdefault("NUGET_PACKAGES", str(Path.home() / ".nuget" / "packages"))
-			self.validate_command("CR075/CR076 and file-size regression tests", [
+			self.validate_command("CR075/CR076, CR102 and file-size regression tests", [
 				"dotnet", "test", "RAIkeep.slnx", "--nologo", "-p:UseLocalRAIkeepSources=true",
-				"--filter", "FullyQualifiedName~InventoryMatchingTests|FullyQualifiedName~MediaContentTests|FullyQualifiedName~IorgInventoryTests|FullyQualifiedName~FileInfoLengthTests|FullyQualifiedName~ConfigurationListingTests",
+				"--filter", "FullyQualifiedName~InventoryMatchingTests|FullyQualifiedName~MediaContentTests|FullyQualifiedName~IorgInventoryTests|FullyQualifiedName~FileInfoLengthTests|FullyQualifiedName~ConfigurationListingTests|FullyQualifiedName~Cr102LocalCliDistinguishesRepeatMissingAndEmpty",
 			], env=test_env)
 			pits_built = self.validate_command(
 				"pits parity build",
