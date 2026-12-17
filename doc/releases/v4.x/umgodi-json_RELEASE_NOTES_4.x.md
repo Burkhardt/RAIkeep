@@ -1,5 +1,20 @@
 # umgodi-json Release Notes 4.x
 
+## 4.9.0
+
+- Release version: `4.9.0`
+- Coordination tag: `v4.9.0`
+
+### Highlights
+- umgodi-json 4.9.0 is the active Python distributed-persistence distribution, aligned with the coordinated RAIkeep 4.9.0 release.
+- Expected command versions are jpit v4.9.0 and umgodi v4.9.0.
+- umgodi-json passed 273 tests with four workers, 1 skipped, 0 failed.
+
+### Coordinated Dependencies
+- Aligned with RAIkeep synchronized `4.9.0` line.
+
+---
+
 ## 4.8.0
 
 - Release version: `4.8.0`
