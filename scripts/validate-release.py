@@ -433,6 +433,9 @@ class ReleaseValidator:
 				self.validate_command(f"{repo} tests", [sys.executable, "-u", "-m", "pytest", f"{repo}/tests", "-v", "-rs"], env=test_env, stream=True)
 			if pits_built:
 				if self.validate_command("CLI theme and export parity", [sys.executable, "scripts/test-cli-style.py"], env=test_env):
+					self.validate_command("RAI026 optimistic ticket policy", [
+						sys.executable, "scripts/check-pit-coordination.py",
+					], env=test_env)
 					self.validate_command("CR102 shared pit and CLI behavior", [sys.executable, "tests/cr102/parity.py", "--debug-build"], env=test_env)
 					self.validate_command("CR102 twelve-command CLI contract", [
 						sys.executable, "-m", "pytest", "-q", "tests/cr102/test_cli_contract.py",

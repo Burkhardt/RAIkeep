@@ -104,11 +104,26 @@ checker. RAI024 warns on ItemTree surgery. RAI025 covers recognizable direct
 pit access in all three languages. Exceptions need a local, reviewed reason.
 Use the standalone threshold during E1–E6 migration.
 
-Thirteen Bitola Node tests passed, including positive and negative expressions,
-UTF-16 ranges and stdin. The native macOS arm64 binary returned JSON for
-Monaco. RaiGuard and rail passed 215 tests and Vikela passed 145. A separate
-Python guardrail scan still reports 118 findings identical to its baseline.
-The checks are static patterns and cannot resolve every dynamic filename.
+**RAI026 is an error in rail, Vikela and Bitola.** The
+[optimistic ticket policy](DECISION_CR102_Native_TypeScript.md#optimistic-ticket-arbitration)
+also applies to the provider implementations. The
+[release check](../scripts/check-pit-coordination.py) requires each candidate CLI
+to reject known violations before scanning JsonPit, umgodi and Cava.
+RaiGuard checks the JsonPit assembly too. The Pylint code is E9026,
+the Deno lint rule is bitola/rai026 and the Monaco rule ID is RAI026.
+
+RAI026 complements RAI019 ticket lifecycle checks and RAI011 detached
+item checks. It recognizes common lock calls, auxiliary claim names,
+path bindings and staged file replacement. Review wrappers, indirect
+calls and dynamically generated names manually. No automatic fix is safe.
+
+Working-tree tests passed for Bitola (23), rail and RaiGuard (223), Vikela
+(155) and the Python filesystem boundary (3). The earlier macOS arm64
+binary check verified Monaco JSON output. The new rule was checked via
+the Node stdin interface, Deno lint and Pylint. The repository-wide Python
+scan still fails with 121 other findings, including 113 in the legacy
+JsonPit.Python tree, two in inqaba tests and six in parity fixtures.
+No RAI026 finding remains.
 
 ## 6. Packaging and outstanding release work
 

@@ -1,5 +1,26 @@
 # RAIkeep contributor conventions
 
+## JsonPit persistence decisions
+
+Before changing a writer, claim, maintenance or recovery path in any engine,
+read [the ticket decision](doc/DECISION_CR102_Native_TypeScript.md#optimistic-ticket-arbitration)
+and [the concurrency boundaries](doc/Details%20of%20CR003.md).
+Apply them to the providers themselves, including workarounds for platform errors.
+
+- Master.flag is the only shared ticket. Never add a file lock, auxiliary
+  claim file (even in TempDir), interprocess mutex or lock service.
+  A private in-memory guard may protect one object's state only.
+- Write replicated pit and flag files in place. Never swap, rename over,
+  or delete and recreate them. Exclusive creation of immutable ChangeFiles
+  and receipts is separate from claiming authority.
+- Expect competing claims. Respect measured cloud timing, recheck ownership
+  and expiry, preserve conflict evidence and replay changes. Local writers
+  still need a ticket and observe process cooldown with zero propagation wait.
+- Add a regression for each new failure mode. Run
+  `python3 scripts/check-pit-coordination.py` after building local Debug rail
+  and Bitola. RAI026 is a minimum check. Review dynamic paths and indirect
+  calls manually. Delegate live cross-host timing to Rita's Engenho runner.
+
 ## Cloud configuration and tests
 
 This agreement applies to every RAIkeep custodian and every C# and Python
