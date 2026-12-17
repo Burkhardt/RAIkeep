@@ -30,8 +30,10 @@ must be indexed before Cava and Bitola install their exact Lastro dependency.
 ## Retry after Ixhiba-cava-3
 
 Preserve the evidence from `JsonPitRegression/run-2026-12-17T01-48-03`.
-Install the revised Cava build on **both** hosts. Confirm each Os.TempDir
-is writable and outside the sync roots. Use a new run directory and repeat
+Install matching builds on **both** hosts. Build Lastro before Cava
+and include the revised JsonPit and umgodi-json. Use the ticket-only
+candidate. The earlier TempDir workaround is superseded. Check that no
+new .cava-claim file appears in the test pit. Use a new run directory and repeat
 the same three-engine invocation with `--verify-expiry`. No legacy
 `.cava-claim` cleanup is needed in the old run.
 

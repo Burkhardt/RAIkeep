@@ -21,8 +21,8 @@ ambiguity. No directory relocation is implied.
 ItemTreePath, RaiFile, TextFile, ItemTreeTextFile, ImageFile and ImageTreeFile.
 CR099 recognizes legacy LiveCloud only in the absence of LiveDataCloud.
 Neither test role defaults to live. Tests read the active configuration.
-Exclusive creation flushes the new file. Text replacement flushes a sibling
-temporary file before rename. Tests verify collision refusal and preservation
+Exclusive creation flushes the new file. Replicated pit and flag writes use
+TextFile.writeInPlace to preserve file identity. Tests verify collision refusal and preservation
 of the old snapshot on failure. Four Lastro tests passed on Node.
 
 ## 3. Cava persistence
@@ -38,8 +38,7 @@ sparse edits, detached reads, historical projection, nested history, competing
 master evidence, a disappearing canonical file and 1,200 changes in five
 batches. Expired receipt timestamps in a disposable local fixture exercise
 cleanup logic. Actual elapsed grace and cloud ticket behavior remain open.
-The TypeScript claim guard is process coordination for Cava writers only.
-Mixed-engine contention and crash recovery need explicit verification.
+The local three-writer test checks replay through all four CLI entry points.
 
 ### Local command contract
 
@@ -88,13 +87,15 @@ in 16.417 seconds and zero pending changes or receipts after expiry.
 The overall run failed because Ixhiba-cava-3 reported EACCES removing
 `.cava-claim`. Keep the original run for diagnosis.
 
-Cava now keeps its [cloud ticket coordination file](../cava-json/src/storage.ts)
-under Os.TempDir, keyed by the canonical pit directory. Only local ticket
-acquisition uses this file. Master.flag remains the shared ticket record.
-Cleanup retries transient access errors four times over 150 ms of scheduled
-delay. Persistent errors remain visible. Local tests passed on Node (18)
-and Deno (11), including simulated unlink failures. AC-4 requires a fresh
-Engenho run with zero write errors and full post-grace verification.
+[Optimistic ticket arbitration](DECISION_CR102_Native_TypeScript.md#optimistic-ticket-arbitration)
+supersedes the proposed TempDir workaround. Cava and Python no longer
+create or unlink auxiliary claim files. C# no longer takes a named claim
+mutex. Cava writes the ticket, process flag and pit in place. Tests cover
+stale auxiliary files, changed ownership, competing copies and preservation
+of file identity. Lastro passed 4 Node tests, Cava passed 17 Node and 10
+Deno tests, and JsonPit passed 48 MasterTicketTests. AC-4 remains open
+until a fresh Engenho run passes with zero write errors and post-grace
+canonical verification.
 
 ## 5. Bitola, RaiGuard and Vikela
 
@@ -161,7 +162,7 @@ in the three TypeScript package source directories.
 
 ### Local CLI verification
 
-The local contract run passed 54 tests and 16 subtests across the three
+The local contract run passed 59 tests and 16 subtests across the three
 engines. The dedicated strict-patch example uses four existing IDs, one
 per pit. The [timing decision](DECISION_CR102_Native_TypeScript.md#local-ticket-timing)
 documents process cooldown and the limits of the concurrency coverage.

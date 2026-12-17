@@ -289,12 +289,66 @@ def test_held_ticket_prevents_local_canonical_write(cli, tmp_path):
     original = canonical.read_bytes()
     # Use the real writer's timestamp and identity to reserve a fresh ticket.
     cli("seed", "Object", "-s", "-", stdin='{"Id":"other"}')
-    _, owner, claimed, *_ = (person.parent / "Object" / "Master.flag").read_text(
-        encoding="utf-8-sig"
-    ).split("|")
+    _, owner, claimed, *_ = (
+        (person.parent / "Object" / "Master.flag").read_text(encoding="utf-8-sig").split("|")
+    )
     held = f"Held|{owner}|{claimed}||"
     ticket = person / "Master.flag"
     ticket.write_text(held)
     cli("seed", "Person", "-s", "-", stdin='{"Id":"B","Name":"Pending"}')
     assert canonical.read_bytes() == original and ticket.read_text() == held
     assert any("Pending" in p.read_text(encoding="utf-8-sig") for p in person.glob("*.json"))
+
+
+def test_ticket_only_and_in_place_write(cli, tmp_path):
+    folder = tmp_path / "data" / "Person"
+    obsolete = folder / ".cava-claim"
+    obsolete.write_text("ignored")
+    ticket = folder / "Master.flag"
+    ticket.write_text(
+        "Returned|Peer-app-1|2020-01-01T00:00:00.0000000Z|2020-01-01T00:00:01.0000000Z|Peer"
+    )
+    canonical = folder / "Person.pit"
+    before = [p.stat() for p in (ticket, canonical)]
+    cli("seed", "Person", "-s", "-", stdin='{"Id":"B","Name":"TicketOnly"}')
+    assert ticket.read_text(encoding="utf-8-sig").startswith("Returned|")
+    assert "TicketOnly" in canonical.read_text(encoding="utf-8-sig")
+    assert obsolete.read_text() == "ignored"
+    for p, old in zip((ticket, canonical), before):
+        assert os.path.samestat(old, p.stat())
+
+
+def test_competing_local_writers_replay_across_engines(tmp_path):
+    """Start all three writers together, then verify the merged view on every CLI."""
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Barrier
+
+    root = tmp_path / "tenant"
+    pit = root / "Person"
+    pit.mkdir(parents=True)
+    (pit / "Person.pit").write_text("[]")
+    env = os.environ.copy()
+    env["PYTHONPATH"] = os.pathsep.join(str(ROOT / d) for d in ("umgodi-json", "inqaba"))
+
+    def run(tool, *args, payload=""):
+        cmd = [*TOOLS[tool], *args, "-r", str(root) + os.sep, "-n"]
+        result = subprocess.run(
+            cmd, cwd=tmp_path, env=env, input=payload, capture_output=True, text=True, timeout=15
+        )
+        assert result.returncode == 0, (tool, result.stdout, result.stderr)
+        return result.stdout
+
+    writers = ("pits", "jpit", "cava")
+    start = Barrier(len(writers))
+
+    def write(tool):
+        start.wait(timeout=5)
+        run(tool, "seed", "Person", "-s", "-", payload=json.dumps({"Id": tool}))
+
+    with ThreadPoolExecutor(max_workers=len(writers)) as pool:
+        list(pool.map(write, writers))
+    for tool in TOOLS:
+        assert sorted(json.loads(run(tool, "get", "Person", "--select", "Id", "--json"))) == sorted(
+            writers
+        )
+    assert not (pit / ".cava-claim").exists()

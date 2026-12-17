@@ -125,8 +125,36 @@ after acquiring the ticket. The previous process still observes cooldown.
 Cloud writers retain the machine cooldown and propagation delay. Disabling
 tickets for local writes would leave concurrent processes unprotected.
 
-Python and Cava use exclusive creation of .cava-claim around local ticket
-acquisition. C# still uses its named mutex. The tests cover successive
-processes and a competing held ticket. They do not establish simultaneous
-mixed-runtime claim serialization. An interrupted process can leave the
-exclusive file behind, in which case writers using it fall back to ChangeFiles.
+## Optimistic ticket arbitration
+
+RAI's clarification supersedes the local serialization implementation in
+CR095 and the proposed temporary-directory workaround for Ixhiba. A claim
+is an optimistic proposal. The only shared authority is the current
+`Master.flag` ticket. No file lock, auxiliary claim file, named interprocess
+mutex or temporary-file swap is part of this protocol. Private thread
+guards protect an instance's own state and confer no rights over a pit.
+
+1. Check the current ticket and cooldown. An eligible writer records Held
+   and its process activity. A contender without authority publishes its
+   pending edits as ChangeFiles.
+2. For cloud pits, allow the configured propagation interval even if only
+   one claimant is visible. A local pit has zero propagation wait.
+3. Recheck owner, claim timestamp, expiry and competing flag evidence.
+   A competing copy is evidence to resolve. A provider can also choose a
+   winner without producing a visible copy. On flagged cloud pits the
+   CR100 immutable batches support replay in either case.
+4. Write the canonical pit in place only with a valid ticket. Return only
+   a ticket that still belongs to the writer. Keep the previous writer
+   and timestamp for cooldown. RAI019 guards this lifecycle. RAI011
+   concerns detached business item updates.
+
+Putting a lock in TempDir would isolate it from replication while retaining
+a second authority on one host. An abandoned claim could outlive its
+creator. Existing auxiliary files have no authority and need no migration.
+Use matching builds on all hosts. Lastro provides TextFile.writeInPlace
+for replicated files. Its general writeAllText helper remains separate.
+
+In-place updates can briefly expose incomplete bytes. Checking a ticket
+and writing a file are separate operations. The simultaneous local writer
+test exercises contention and replay without proving every interleaving.
+Only the Engenho run evaluates real replication and post-grace recovery.
