@@ -81,9 +81,20 @@ both A revisions, including the earlier time projection. Directory contents
 and bytes were unchanged by reads.
 
 [Rita's Engenho handoff](PROMPT_RITA_CR102_Cava_Recovery.md) specifies the
-remaining Themba ↔ Ixhiba evidence on DropboxData. Require both canonical
-files to contain every acknowledged change after real grace and cleanup,
-with zero pending files. No two-host result is claimed.
+Themba ↔ Ixhiba evidence on DropboxData. Receipt
+`engenho_regression_pit_sync_1797473033701.json` for build `945c198` passed
+all six CR091 gates, with 19/19 acknowledged writes converged, maintenance
+in 16.417 seconds and zero pending changes or receipts after expiry.
+The overall run failed because Ixhiba-cava-3 reported EACCES removing
+`.cava-claim`. Keep the original run for diagnosis.
+
+Cava now keeps its [cloud ticket coordination file](../cava-json/src/storage.ts)
+under Os.TempDir, keyed by the canonical pit directory. Only local ticket
+acquisition uses this file. Master.flag remains the shared ticket record.
+Cleanup retries transient access errors four times over 150 ms of scheduled
+delay. Persistent errors remain visible. Local tests passed on Node (18)
+and Deno (11), including simulated unlink failures. AC-4 requires a fresh
+Engenho run with zero write errors and full post-grace verification.
 
 ## 5. Bitola, RaiGuard and Vikela
 

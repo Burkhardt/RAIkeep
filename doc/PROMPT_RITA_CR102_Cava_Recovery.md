@@ -26,3 +26,16 @@ server setup are unchanged.
 For release integration, support the three npm entries and dispatch
 `publish-npm.yml` with release_ref `v4.9.0` only after approval. Lastro
 must be indexed before Cava and Bitola install their exact Lastro dependency.
+
+## Retry after Ixhiba-cava-3
+
+Preserve the evidence from `JsonPitRegression/run-2026-12-17T01-48-03`.
+Install the revised Cava build on **both** hosts. Confirm each Os.TempDir
+is writable and outside the sync roots. Use a new run directory and repeat
+the same three-engine invocation with `--verify-expiry`. No legacy
+`.cava-claim` cleanup is needed in the old run.
+
+Require an empty `soak.writeErrors` array in addition to all six gates,
+full receipt expiry, Gate5Pit recovery, DecisionPit revocation and all six
+direct canonical checks. Record both installed build identifiers and the
+new receipt path. Version 4.9.0 alone cannot distinguish the two builds.
