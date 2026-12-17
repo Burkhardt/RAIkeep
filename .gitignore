@@ -34,3 +34,6 @@ msbuild.wrn
 
 # Machine-local private corpus inventory; never publish source paths.
 doc/CR/CR052_Nkosikazi_Puml_Origins.txt
+
+# Retired local checkout, outside the 16 release components.
+/JsonPit.Python/

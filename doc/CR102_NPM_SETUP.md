@@ -42,7 +42,8 @@ for file in "$out"/*.tgz; do tar -tzf "$file"; done
 
 Verify each archive includes `package/dist/index.js` and declarations.
 Cava and Bitola must also include `package/dist/cli.js`. The previews
-contain public code. Use Cava only with disposable local data pending AC-4.
+contain public code. Keep the bootstrap preview on disposable local data.
+[AC-4](RAIkeep_RELEASE_NOTES_v4.9.0.md#accepted-live-run) covers the later candidate.
 The next commands upload prereleases to npm staging. Review each stage ID
 before approval. Approval makes that registration publicly visible.
 
