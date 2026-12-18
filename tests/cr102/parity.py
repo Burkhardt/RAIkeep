@@ -5,11 +5,13 @@ import json
 import os
 import subprocess
 import sys
-import tempfile
 
 root = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(root / "tests"))
+from local_pit_root import local_pit_root
+
 tools = {
-    "pits": ["dotnet", root / "PitSeeder/pits/bin" / ("Debug" if "--debug-build" in sys.argv else "Release") / "net10.0/pits.dll"],
+    "pits": ["dotnet", root / "PitSeeder/pits/bin" / ("Debug" if "--debug-build" in sys.argv else "Release") / "net11.0/pits.dll"],
     "umgodi": [Path(sys.executable).parent / "umgodi"],
     "jpit": [Path(sys.executable).parent / "jpit"],
     "cava": ["node", root / "cava-json/dist/cli.js"],
@@ -36,7 +38,7 @@ def compare(*args):
     return values["pits"]
 
 
-with tempfile.TemporaryDirectory(prefix="cr102-") as base:
+with local_pit_root(prefix="cr102-") as base:
     directory = Path(base) / "Driver"
     directory.mkdir()
     source = Path(base) / "seed.json"
@@ -62,7 +64,7 @@ with tempfile.TemporaryDirectory(prefix="cr102-") as base:
 # Feed the same on-disk flat and nested changes to every engine. Avoid a
 # canonical side effect that could hide a reader's inability to replay them.
 for nested in (False, True):
-    with tempfile.TemporaryDirectory(prefix="cr102-replay-") as base:
+    with local_pit_root(prefix="cr102-replay-") as base:
         directory = Path(base) / "Driver"
         directory.mkdir()
         (directory / "Driver.pit").write_text("[]")
@@ -82,7 +84,7 @@ for nested in (False, True):
         print(f"All readers replayed {'nested' if nested else 'flat'} A1, B1, A2 without writes")
 
 # Exercise a Cava-written event archive through the C# and Python audit readers.
-with tempfile.TemporaryDirectory(prefix="cr102-events-") as base:
+with local_pit_root(prefix="cr102-events-") as base:
     source = Path(base) / "seed.json"
     source.write_text('{"Id":"A","Team":"Blue"}')
     invoke("cava", "seed", "--source", source)

@@ -5,11 +5,13 @@ import os
 from pathlib import Path
 import subprocess
 import sys
-import tempfile
 
 root = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(root / "tests"))
+from local_pit_root import local_pit_root
+
 commands = {
-    "pits": ["dotnet", root / "PitSeeder/pits/bin/Release/net10.0/pits.dll"],
+    "pits": ["dotnet", root / "PitSeeder/pits/bin/Release/net11.0/pits.dll"],
     "jpit": [Path(sys.executable).parent / "jpit"],
     "umgodi": [Path(sys.executable).parent / "umgodi"],
 }
@@ -43,7 +45,7 @@ def snapshot():
     return {p: (p.stat().st_mtime_ns, p.read_bytes()) for p in folder.iterdir() if p.is_file()}
 
 
-with tempfile.TemporaryDirectory(prefix="CR101-") as base:
+with local_pit_root(prefix="CR101-") as base:
     folder = Path(base) / "Driver"
     folder.mkdir()
     pit = folder / "Driver.pit"
@@ -109,7 +111,7 @@ def measure(cli):
     print(cli, "median ms, ordinary and without", *[round(median(s), 2) for s in samples])
 
 
-with tempfile.TemporaryDirectory(prefix="CR101-bench-") as base:
+with local_pit_root(prefix="CR101-bench-") as base:
     folder = Path(base) / "Driver"
     folder.mkdir()
     pit = folder / "Driver.pit"
@@ -120,7 +122,7 @@ with tempfile.TemporaryDirectory(prefix="CR101-bench-") as base:
         measure(cli)
     assert before == snapshot()
 
-with tempfile.TemporaryDirectory(prefix="CR101-enable-") as base:
+with local_pit_root(prefix="CR101-enable-") as base:
     folder = Path(base) / "Driver"
     folder.mkdir()
     pit = folder / "Driver.pit"

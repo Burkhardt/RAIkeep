@@ -7,6 +7,7 @@ import io
 import json
 from pathlib import Path
 import re
+import runpy
 import shutil
 import sys
 import tempfile
@@ -115,6 +116,28 @@ class ReleaseToolsTests(unittest.TestCase):
 		manifest_path.write_text(json.dumps(manifest))
 		self.assertTrue(any("must wait for Vikela" in error for error in self.validate()[1]))
 
+	def test_major_rollover_preserves_history_and_targets_nemo(self):
+		version = f"{int(self.version.split('.')[0]) + 1}.0.0"
+		previous = self.root / tools.release_note_path("RAIkeep", self.version)
+		before = previous.read_bytes()
+		bumper = tools.ReleaseBumper(self.root, self.root / "scripts/release-manifest.json", version, run_external_checks=False)
+		output = io.StringIO()
+		with contextlib.redirect_stdout(output):
+			ok = bumper.bump()
+		self.assertTrue(ok, output.getvalue()[-1500:])
+		self.assertEqual(before, previous.read_bytes())
+		nemo = runpy.run_path(str(ROOT / "scripts/nemo-release-docs.py"))
+		components = list(nemo["components"](self.root, version))
+		self.assertEqual(len(self.manifest["release_notes"]), len(components))
+		for name, _, relative in components:
+			self.assertEqual(Path(tools.release_note_path(name, version)), relative)
+			self.assertIn(f"## {version}", (self.root / relative).read_text())
+		for name in ("lastro", "bitola", "cava-json"):
+			meta = json.loads((self.root / name / "package.json").read_text())
+			self.assertEqual(version, meta["version"])
+			if name != "lastro":
+				self.assertEqual(version, meta["dependencies"]["@raikeep/lastro"])
+
 	def test_next_bump_excludes_frozen_project_and_updates_active_python(self):
 		frozen = self.root / "JsonPit.Python"
 		frozen.mkdir()
@@ -142,10 +165,10 @@ class ReleaseToolsTests(unittest.TestCase):
 		report = self.root / "doc/RAIkeep_RELEASE_NOTES_v4.6.2.md"
 		report.write_text("# Release Notes: RAIkeep v4.6.2\n" + "".join(f"\n## {i}. Section\n" for i in range(1, 7)))
 		_, errors = self.validate()
-		self.assertFalse(any("Flat 3.x/4.x" in error for error in errors))
+		self.assertFalse(any("Flat major-version" in error for error in errors))
 		(self.root / "doc/Legacy_RELEASE_NOTES_4.x.md").write_text("# Old rolling history\n")
 		_, errors = self.validate()
-		self.assertTrue(any("Flat 3.x/4.x" in error for error in errors))
+		self.assertTrue(any("Flat major-version" in error for error in errors))
 
 	def test_amafu_local_release_notes_match_current_umbrella_section(self):
 		local_notes = self.root / "Amafu/RELEASE_NOTES.md"
@@ -177,7 +200,7 @@ class ReleaseToolsTests(unittest.TestCase):
 		self.assertEqual(expected, local_notes.read_text(encoding="utf-8"))
 
 	def test_new_release_is_prepended_once(self):
-		note = self.root / "doc/releases/v4.x/RAIkeep_RELEASE_NOTES_4.x.md"
+		note = self.root / tools.release_note_path("RAIkeep", self.version)
 		major, minor, patch = map(int, self.version.split("."))
 		next_version = f"{major}.{minor}.{patch + 1}"
 		self.assertTrue(tools.ReleaseBumper.prepend_release_section(note, next_version))
@@ -187,7 +210,7 @@ class ReleaseToolsTests(unittest.TestCase):
 		self.assertEqual(1, len(re.findall(rf"^## {re.escape(next_version)}$", note.read_text(), re.MULTILINE)))
 
 	def test_release_body_contains_only_requested_version(self):
-		note = self.root / "doc/releases/v4.x/RAIkeep_RELEASE_NOTES_4.x.md"
+		note = self.root / tools.release_note_path("RAIkeep", self.version)
 		body = extractor.extract(note, self.version)
 		self.assertTrue(body.startswith(f"## {self.version}\n"))
 		major, minor, patch = map(int, self.version.split("."))

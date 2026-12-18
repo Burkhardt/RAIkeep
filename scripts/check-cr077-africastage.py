@@ -15,7 +15,7 @@ def main():
 	parser.add_argument("--output", type=Path, required=True)
 	args = parser.parse_args()
 	root = Path(__file__).resolve().parent.parent
-	rail = root / "RaiGuard/rail/bin/Debug/net10.0/rail.dll"
+	rail = root / "RaiGuard/rail/bin/Debug/net11.0/rail.dll"
 	results = []
 	for ref in REFS:
 		with tempfile.TemporaryDirectory(prefix="cr077-history-") as folder:

@@ -36,22 +36,14 @@ VERSION_ONLY_FILES = {
 	"docs/editors.md",
 }
 
-COMPONENTS = [
-	("RAIkeep", Path("."), Path("doc/releases/v4.x/RAIkeep_RELEASE_NOTES_4.x.md")),
-	("Amafu", Path("Amafu"), Path("doc/releases/v4.x/Amafu_RELEASE_NOTES_4.x.md")),
-	("OsLib", Path("OsLib"), Path("doc/releases/v4.x/OsLib_RELEASE_NOTES_4.x.md")),
-	("RaiUtils", Path("RaiUtils"), Path("doc/releases/v4.x/RaiUtils_RELEASE_NOTES_4.x.md")),
-	("RaiImage", Path("RaiImage"), Path("doc/releases/v4.x/RaiImage_RELEASE_NOTES_4.x.md")),
-	("RaiDiagram", Path("RaiDiagram"), Path("doc/releases/v4.x/RaiDiagram_RELEASE_NOTES_4.x.md")),
-	("RaidSeeder", Path("RaidSeeder"), Path("doc/releases/v4.x/RaidSeeder_RELEASE_NOTES_4.x.md")),
-	("JsonPit", Path("JsonPit"), Path("doc/releases/v4.x/JsonPit_RELEASE_NOTES_4.x.md")),
-	("ImgSeeder", Path("ImgSeeder"), Path("doc/releases/v4.x/ImgSeeder_RELEASE_NOTES_4.x.md")),
-	("PitSeeder", Path("PitSeeder"), Path("doc/releases/v4.x/PitSeeder_RELEASE_NOTES_4.x.md")),
-	("RaiGuard", Path("RaiGuard"), Path("doc/releases/v4.x/RaiGuard_RELEASE_NOTES_4.x.md")),
-	("inqaba", Path("inqaba"), Path("doc/releases/v4.x/inqaba_RELEASE_NOTES_4.x.md")),
-	("umgodi-json", Path("umgodi-json"), Path("doc/releases/v4.x/umgodi-json_RELEASE_NOTES_4.x.md")),
-	("vikela", Path("vikela"), Path("doc/releases/v4.x/vikela_RELEASE_NOTES_4.x.md")),
-]
+def components(root: Path, version: str):
+	"""Use the same major-version histories as the coordinated bumper."""
+	manifest = json.loads((root / "scripts/release-manifest.json").read_text(encoding="utf-8"))
+	major = version.split(".", 1)[0]
+	for template in manifest["release_notes"]:
+		notes = Path(template.format(major=major, version=version))
+		name = notes.name.split("_RELEASE_NOTES_", 1)[0]
+		yield name, Path("." if name == "RAIkeep" else name), notes
 
 
 def git_output(repo: Path, *args: str) -> str:
@@ -76,8 +68,8 @@ def is_version_only_change(repo: Path, rel_path: str) -> bool:
 			and not line.startswith("+++")
 			and not line.startswith("---")
 		]
-		# Version-only if every changed line mentions a 4.x.y version or PackageReference/Version/release text
-		if changed_lines and all(re.search(r"4\.\d+\.\d+", ln) for ln in changed_lines):
+		# Version-only if every changed line mentions a semantic version or PackageReference/Version/release text
+		if changed_lines and all(re.search(r"\d+\.\d+\.\d+", ln) for ln in changed_lines):
 			return True
 	return False
 
@@ -109,7 +101,7 @@ def collect_functional_diff(root: Path, name: str, rel_repo: Path) -> str:
 			and not ln.startswith("+++")
 			and not ln.startswith("---")
 		]
-		if lines and all(re.search(r"4\.\d+\.\d+", ln) for ln in lines):
+		if lines and all(re.search(r"\d+\.\d+\.\d+", ln) for ln in lines):
 			continue
 		real_files.append(f)
 	if not real_files:
@@ -230,7 +222,7 @@ def main() -> int:
 	total_comp_tok = 0
 
 	print(f"=== Nemo Release Docs ({version}) via {args.endpoint} [{args.model}] ===")
-	for name, rel_repo, rel_notes in COMPONENTS:
+	for name, rel_repo, rel_notes in components(root, version):
 		notes_path = root / rel_notes
 		diff = collect_functional_diff(root, name, rel_repo)
 		if not diff:
@@ -253,7 +245,7 @@ def main() -> int:
 			f"--- Provider Release Notes (ground truth) ---\n{provider_text}\n\n"
 			f"--- Existing {notes_path.name} (top, for style) ---\n{existing_head}\n\n"
 			f"--- Functional git diff for {name} ---\n{diff}\n\n"
-			"Produce 1-3 crisp factual highlight bullets for this component's 4.x release notes "
+			"Produce 1-3 crisp factual highlight bullets for this component's release notes "
 			"and a 1-2 sentence readme_summary for this component's README current-release section. "
 			+ (f"For umbrella RAIkeep, include a link `[Provider report](../../RAIkeep_RELEASE_NOTES_v{version}.md)` in the first bullet." if name == "RAIkeep" and provider_path.is_file() else "")
 		)

@@ -10,7 +10,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[2]
 BIN = Path(sys.executable).parent
 TOOLS = {
-    "pits": ["dotnet", ROOT / "PitSeeder/pits/bin/Debug/net10.0/pits.dll"],
+    "pits": ["dotnet", ROOT / "PitSeeder/pits/bin/Debug/net11.0/pits.dll"],
     "umgodi": [BIN / ("umgodi.exe" if os.name == "nt" else "umgodi")],
     "jpit": [BIN / ("jpit.exe" if os.name == "nt" else "jpit")],
     "cava": ["node", ROOT / "cava-json/dist/cli.js"],

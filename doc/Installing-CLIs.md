@@ -70,7 +70,7 @@ is unavailable, that target fails rather than falling back to another environmen
 
 ## Native Windows prerequisites
 
-Install the .NET 10 SDK and Python 3.12 or newer on Windows before installing the
+Install the .NET 11 SDK and Python 3.12 or newer on Windows before installing the
 complete CLI suite, or select `--skip-python` to install the five .NET tools only.
 Python inside WSL does not satisfy the Windows prerequisite;
 the Microsoft Store placeholder commands alone do not provide Python either.

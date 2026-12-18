@@ -10,7 +10,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 TOOLS = {
     "cs": (
-        ["dotnet", "RaiGuard/rail/bin/Debug/net10.0/rail.dll", "check", "--rule", "RAI026", "--json"],
+        ["dotnet", "RaiGuard/rail/bin/Debug/net11.0/rail.dll", "check", "--rule", "RAI026", "--json"],
         "JsonPit",
         [
             'class Pit { void Save() { using var gate = new System.Threading.Mutex(false, "JsonPitClaim-" + hash); } }',

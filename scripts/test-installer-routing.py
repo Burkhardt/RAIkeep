@@ -24,7 +24,7 @@ class FleetRoutingTests(unittest.TestCase):
 		loads = runpy.run_path(str(ROOT / "inqaba/inqaba/json5.py"))["loads_json5"]
 		return resolver["resolve"](name, loads(config.read_text(encoding="utf-8")))
 
-	def invoke(self, targets, windows_ready=True, skip_python=False, execute_unix=False, dry_run=True):
+	def invoke(self, targets, windows_ready=True, skip_python=False, execute_unix=False, dry_run=True, version="4.5.14", runtime="11.0.1"):
 		windows_target = self.configured_target("Ixhiba")
 		with tempfile.TemporaryDirectory(prefix="raikeep-routing-") as temporary:
 			root = Path(temporary)
@@ -75,7 +75,8 @@ else:
 			(remote_bin / "python3").write_text('#!/bin/bash\necho UNEXPECTED_PYTHON >> "$ROUTING_LOG"\nexit 99\n')
 			(remote_bin / "python3").chmod(0o755)
 			(remote_bin / "dotnet").write_text('''#!/bin/bash
-if [[ "$1" == "--version" ]]; then echo 10.0.401; exit 0; fi
+if [[ "$1" == "--version" ]]; then echo 11.0.101; exit 0; fi
+if [[ "$1" == "--list-runtimes" ]]; then echo "Microsoft.NETCore.App $TEST_RUNTIME [runtime]"; exit 0; fi
 case "$4" in Amafu) name=amafu;; RaidSeeder) name=raid;; ImgSeeder) name=iorg;; PitSeeder) name=pits;; RaiGuard) name=rail;; *) exit 1;; esac
 mkdir -p "$INSTALL_TEST_ROOT/.dotnet/tools"
 printf '#!/bin/bash\\necho "%s v4.5.14"\\n' "$name" > "$INSTALL_TEST_ROOT/.dotnet/tools/$name"
@@ -87,19 +88,26 @@ chmod +x "$INSTALL_TEST_ROOT/.dotnet/tools/$name"
 			(root / ".dotnet").mkdir()
 			for executable in ("dotnet", "python3"):
 				(root / ".dotnet" / executable).symlink_to(remote_bin / executable)
-			env = os.environ | {"INSTALL_TEST_ROOT": str(root), "PATH": str(mock_bin) + ":" + os.environ["PATH"],
+			env = os.environ | {"INSTALL_TEST_ROOT": str(root), "TEST_RUNTIME": runtime, "PATH": str(mock_bin) + ":" + os.environ["PATH"],
 				"ROUTING_LOG": str(root / "calls"), "WINDOWS_READY": "1" if windows_ready else "0",
 				"EXECUTE_UNIX": "1" if execute_unix else "0", "REMOTE_MOCK_BIN": str(remote_bin),
 				"WINDOWS_TARGET": windows_target}
 			flags = ["--no-cloud-setup"]
 			if dry_run: flags.append("--dry-run")
 			if skip_python: flags.append("--skip-python")
-			result = subprocess.run(["bash", str(root / "scripts/install-clis.sh"), "4.5.14", *targets,
+			result = subprocess.run(["bash", str(root / "scripts/install-clis.sh"), version, *targets,
 				*flags], env=env, text=True, capture_output=True)
 			log = (root / "calls").read_text() if (root / "calls").exists() else ""
 			self.assertNotIn("UNEXPECTED_PYTHON", log, result.stdout + result.stderr)
 			calls = [json.loads(line) for line in log.splitlines()]
 			return result, calls
+
+	def test_v5_requires_runtime_even_when_sdk_is_installed(self):
+		for runtime, ready in [("10.0.1", False), ("11.0.1", True)]:
+			with self.subTest(runtime=runtime):
+				result, _ = self.invoke(["Themba"], skip_python=True, execute_unix=True,
+					version="5.0.0", runtime=runtime)
+				self.assertEqual(ready, result.returncode == 0, result.stdout + result.stderr)
 
 	def test_themba_default_uses_configured_login_and_unix_environment(self):
 		result, calls = self.invoke(["Themba"])

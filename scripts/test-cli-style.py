@@ -56,7 +56,7 @@ def main() -> int:
 		subprocess.run(["npm", "test"], cwd=folder, check=True, timeout=90)
 	cava = ["node", str(root / "cava-json/dist/cli.js")]
 	bitola = ["node", str(root / "bitola/dist/cli.js")]
-	assembly = root / "OsLib/bin/Debug/net10.0/OsLib.dll"
+	assembly = root / "OsLib/bin/Debug/net11.0/OsLib.dll"
 	if not assembly.is_file():
 		parser.error("Build RAIkeep.slnx before running this check.")
 	cases = [
@@ -71,7 +71,7 @@ def main() -> int:
 		directory = Path(temporary)
 		project = directory / "StyleProbe.csproj"
 		project.write_text('<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType>'
-			'<TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings>'
+			'<TargetFramework>net11.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings>'
 			'<UseAppHost>false</UseAppHost></PropertyGroup><ItemGroup><Reference Include="OsLib">'
 			f'<HintPath>{escape(str(assembly))}</HintPath></Reference></ItemGroup></Project>')
 		(directory / "Program.cs").write_text('''using System.Text.Json;
@@ -91,7 +91,7 @@ Console.Write(JsonSerializer.Serialize(new {
 			capture_output=True, text=True, timeout=120)
 		if build.returncode:
 			raise RuntimeError(build.stdout + build.stderr)
-		probe = subprocess.run(["dotnet", str(directory / "bin/Debug/net10.0/StyleProbe.dll")],
+		probe = subprocess.run(["dotnet", str(directory / "bin/Debug/net11.0/StyleProbe.dll")],
 			input=json.dumps(cases), capture_output=True, text=True, check=True, timeout=30)
 		actual = json.loads(probe.stdout)
 		expected = {
@@ -122,7 +122,7 @@ console.log(JSON.stringify({
 	# No install or mutating command is involved; machine output remains separate.
 	cli_paths = ["Amafu/amafu", "PitSeeder/pits", "ImgSeeder", "RaidSeeder/raid", "RaiGuard/rail"]
 	cli_assemblies = ["amafu", "pits", "ImgSeeder", "raid", "rail"]
-	commands = [["dotnet", str(root / path / "bin/Debug/net10.0" / f"{assembly}.dll")]
+	commands = [["dotnet", str(root / path / "bin/Debug/net11.0" / f"{assembly}.dll")]
 		for path, assembly in zip(cli_paths, cli_assemblies)]
 	commands.append([sys.executable, "-m", "umgodi.cli"])
 	for command in [*commands, cava, bitola]:
@@ -133,7 +133,7 @@ console.log(JSON.stringify({
 		assert top == bottom and len(top) == len(heading), (command, top, heading, bottom)
 		assert "\033" not in result.stdout, f"Redirected help contains ANSI: {command}"
 
-	pits = subprocess.run(["dotnet", str(root / "PitSeeder/pits/bin/Debug/net10.0/pits.dll"), "-h", "-n"],
+	pits = subprocess.run(["dotnet", str(root / "PitSeeder/pits/bin/Debug/net11.0/pits.dll"), "-h", "-n"],
 		capture_output=True, text=True, check=True, timeout=30).stdout
 	# Import the checkout rather than an installed package. Neither help command mutates pits.
 	python_help = subprocess.run([sys.executable, "-m", "umgodi.cli", "-h", "-n"],
@@ -152,7 +152,7 @@ console.log(JSON.stringify({
 
 	# Export the same C#-written pits through both CLIs.
 	python_command = [sys.executable, "-m", "umgodi.cli"]
-	pits_command = ["dotnet", str(root / "PitSeeder/pits/bin/Debug/net10.0/pits.dll")]
+	pits_command = ["dotnet", str(root / "PitSeeder/pits/bin/Debug/net11.0/pits.dll")]
 	command_timeout = 30
 	def invoke(command: list[str]) -> str:
 		result = subprocess.run(command, env=environment, capture_output=True, text=True, timeout=command_timeout)

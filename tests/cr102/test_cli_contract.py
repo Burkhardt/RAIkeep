@@ -11,8 +11,11 @@ import zipfile
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tests"))
+from local_pit_root import local_pit_root
+
 TOOLS = {
-    "pits": ["dotnet", ROOT / "PitSeeder/pits/bin/Debug/net10.0/pits.dll"],
+    "pits": ["dotnet", ROOT / "PitSeeder/pits/bin/Debug/net11.0/pits.dll"],
     "cava": ["node", ROOT / "cava-json/dist/cli.js"],
     **{
         name: [Path(sys.executable).parent / (name + (".exe" if os.name == "nt" else ""))]
@@ -31,11 +34,17 @@ def snapshot(folder):
     }
 
 
+@pytest.fixture
+def local_root():
+    with local_pit_root("cr102-cli-") as directory:
+        yield Path(directory)
+
+
 @pytest.fixture(params=TOOLS)
-def cli(request, tmp_path):
+def cli(request, local_root):
     """Real console entry points, separate temp roots and fixed UTC history per test."""
     name = request.param
-    root = tmp_path / "data"
+    root = local_root / "data"
     for pit in NAMES:
         directory = root / pit
         directory.mkdir(parents=True)
@@ -67,7 +76,7 @@ def cli(request, tmp_path):
         )
         before = snapshot(root) if read or reject else None
         result = subprocess.run(
-            cmd, cwd=tmp_path, input=stdin, text=True, capture_output=True, env=env, timeout=15
+            cmd, cwd=local_root, input=stdin, text=True, capture_output=True, env=env, timeout=15
         )
         if before is not None:
             assert snapshot(root) == before, (name, args)
@@ -90,14 +99,14 @@ def test_list(cli):
     cli("list", "--window", reject=True)
 
 
-def test_seed(cli, tmp_path):
-    src = tmp_path / "input"
+def test_seed(cli, local_root):
+    src = local_root / "input"
     src.mkdir()
     for name in NAMES:
         (src / (name + ".json5")).write_text("[{Id:'B',Name:'New'}]")
     cli("seed", "--wwwa", "--source", src, "--patch", reject=True)
     cli("seed", "--wwwa", "--source", src)
-    ticket = tmp_path / "data" / "Person" / "Master.flag"
+    ticket = local_root / "data" / "Person" / "Master.flag"
     state, owner, *_ = ticket.read_text(encoding="utf-8-sig").split("|")
     assert state == "Returned"
     grouped = cli("get", "--wwwa", "--select", "Id", "--json")
@@ -147,12 +156,12 @@ def test_grep(cli):
     cli("grep", "[", "Person", "-e", reject=True)
 
 
-def test_export(cli, tmp_path):
+def test_export(cli, local_root):
     cli("export", "Person", reject=True)
-    cli("export", "Person", "--json", "--out-dir", tmp_path, reject=True)
+    cli("export", "Person", "--json", "--out-dir", local_root, reject=True)
     cli("export", "Person", "--wwwa", "--json", reject=True)
     assert cli("export", "Person", "--json", logo=True)[0]["Name"] == "Max"
-    out = tmp_path / "export"
+    out = local_root / "export"
     cli("export", "--wwwa", "--at", AT, "--out-dir", out)
     result = json.loads((out / "wwwa.json").read_text(encoding="utf-8-sig"))
     assert result["_export"]["at"].startswith("2020-01-01T00:00:00")
@@ -214,8 +223,8 @@ def test_delete_item(cli):
     cli("delete-item", "Person", "A", reject=True)
 
 
-def test_audit(cli, tmp_path):
-    folder = tmp_path / "data" / "Person" / "Events"
+def test_audit(cli, local_root):
+    folder = local_root / "data" / "Person" / "Events"
     folder.mkdir()
     for i, level in enumerate(("Information", "Error")):
         event = dict(
@@ -247,7 +256,7 @@ def test_audit(cli, tmp_path):
     assert len(cli("audit", "Person", "--json")) == 2
 
 
-def test_maintain(cli, tmp_path):
+def test_maintain(cli, local_root):
     assert len(cli("maintain", "--wwwa", "--json")) == 4
     for args in (
         ["--older-than", "01:00:00"],
@@ -256,7 +265,7 @@ def test_maintain(cli, tmp_path):
         ["--apply", "--prune-process-flags", "--older-than", "00:00:00"],
     ):
         cli("maintain", "Person", *args, "--json", reject=True)
-    flag = tmp_path / "data" / "Person" / "Host-Cli-123.flag"
+    flag = local_root / "data" / "Person" / "Host-Cli-123.flag"
     flag.write_text("Host:Cli:123|2020-01-01T00:00:00.0000000Z")
     assert cli("maintain", "Person", "--archive-events", "--json")["ProcessFlagsExpired"] == 1
     report = cli(
@@ -283,8 +292,8 @@ def test_quartet_example_is_executable_source():
     ).read_text(encoding="utf-8")
 
 
-def test_held_ticket_prevents_local_canonical_write(cli, tmp_path):
-    person = tmp_path / "data" / "Person"
+def test_held_ticket_prevents_local_canonical_write(cli, local_root):
+    person = local_root / "data" / "Person"
     canonical = person / "Person.pit"
     original = canonical.read_bytes()
     # Use the real writer's timestamp and identity to reserve a fresh ticket.
@@ -300,8 +309,8 @@ def test_held_ticket_prevents_local_canonical_write(cli, tmp_path):
     assert any("Pending" in p.read_text(encoding="utf-8-sig") for p in person.glob("*.json"))
 
 
-def test_ticket_only_and_in_place_write(cli, tmp_path):
-    folder = tmp_path / "data" / "Person"
+def test_ticket_only_and_in_place_write(cli, local_root):
+    folder = local_root / "data" / "Person"
     obsolete = folder / ".cava-claim"
     obsolete.write_text("ignored")
     ticket = folder / "Master.flag"
@@ -318,12 +327,12 @@ def test_ticket_only_and_in_place_write(cli, tmp_path):
         assert os.path.samestat(old, p.stat())
 
 
-def test_competing_local_writers_replay_across_engines(tmp_path):
+def test_competing_local_writers_replay_across_engines(local_root):
     """Start all three writers together, then verify the merged view on every CLI."""
     from concurrent.futures import ThreadPoolExecutor
     from threading import Barrier
 
-    root = tmp_path / "tenant"
+    root = local_root / "tenant"
     pit = root / "Person"
     pit.mkdir(parents=True)
     (pit / "Person.pit").write_text("[]")
@@ -333,7 +342,7 @@ def test_competing_local_writers_replay_across_engines(tmp_path):
     def run(tool, *args, payload=""):
         cmd = [*TOOLS[tool], *args, "-r", str(root) + os.sep, "-n"]
         result = subprocess.run(
-            cmd, cwd=tmp_path, env=env, input=payload, capture_output=True, text=True, timeout=15
+            cmd, cwd=local_root, env=env, input=payload, capture_output=True, text=True, timeout=15
         )
         assert result.returncode == 0, (tool, result.stdout, result.stderr)
         return result.stdout

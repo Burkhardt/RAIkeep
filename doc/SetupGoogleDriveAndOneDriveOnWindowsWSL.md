@@ -135,8 +135,8 @@ bash scripts/test-amafu-wsl.sh Themba
 ```
 
 The name must identify a WSL Observer in `Os.Config.Observers` with working SSH
-access. The development machine needs the .NET 10 SDK and `tar`. The Observer
-needs the .NET 10 runtime, Python 3, `tar`, `nsenter`, `setpriv`, and Windows
+access. The development machine needs the .NET 11 SDK and `tar`. The Observer
+needs the .NET 11 runtime, Python 3, `tar`, `nsenter`, `setpriv`, and Windows
 interoperability through `wslpath`, `powershell.exe`, and `wsl.exe`. The namespace
 check uses WSL's root-user command option to enter existing mount namespaces,
 then drops to the configured Linux user's IDs before accessing cloud files.

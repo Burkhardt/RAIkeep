@@ -49,7 +49,13 @@ if ($dotnet) {
 }
 $python = $null
 if (!$SkipPython) { $python = Find-RaiKeepPython }
-$ready = $null -ne $sdk -and [int]($sdk.Split('.')[0]) -ge 10 -and ($SkipPython -or $null -ne $python)
+$requires11 = ([version]$Version).Major -ge 5
+$minimumSdk = if ($requires11) { 11 } else { 10 }
+$ready = $null -ne $sdk -and [int]($sdk.Split('.')[0]) -ge $minimumSdk -and ($SkipPython -or $null -ne $python)
+if ($ready -and $requires11) {
+	$runtimes = & $dotnet.Source --list-runtimes
+	$ready = $LASTEXITCODE -eq 0 -and [bool]($runtimes -match '^Microsoft\.NETCore\.App 11\.0\.[0-9]+ ')
+}
 if ($DryRun) {
 	[pscustomobject]@{
 		Environment = 'Windows'; User = [Environment]::UserName
@@ -63,7 +69,7 @@ if ($DryRun) {
 	exit 0
 }
 if (!$ready) {
-	throw 'Native Windows installation requires the .NET 10 SDK, and Python 3.12+ unless -SkipPython is selected. Install the missing prerequisites or skip the Python tools, then rerun. No tools were changed.'
+	throw "Native Windows installation requires SDK $minimumSdk or later, the .NET 11.0 runtime for v5, and Python 3.12+ unless -SkipPython is selected. No tools were changed."
 }
 
 foreach ($package in @('Amafu', 'RaidSeeder', 'ImgSeeder', 'PitSeeder', 'RaiGuard')) {

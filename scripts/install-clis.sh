@@ -203,7 +203,15 @@ export PATH="$HOME/.local/bin:$HOME/.dotnet/tools:$HOME/.dotnet:/opt/homebrew/bi
 
 echo "  [1/4] Checking environment..."
 if command -v dotnet >/dev/null 2>&1; then
-	echo "    ✔️ dotnet found: $(dotnet --version)"
+	sdk="$(dotnet --version)"
+	echo "    ✔️ dotnet found: $sdk"
+	if (( major >= 5 )); then
+		if ! [[ "$sdk" =~ ^[0-9]+\. ]] || (( ${sdk%%.*} < 11 )) ||
+			! dotnet --list-runtimes | grep -E '^Microsoft.NETCore.App 11\.0\.[0-9]+ ' >/dev/null; then
+			echo "RAIkeep $VERSION requires SDK 11 or later and the .NET 11.0 runtime. No tools were changed." >&2
+			exit 1
+		fi
+	fi
 else
 	echo "    ❌ ERROR: dotnet is not installed or not in PATH."
 	exit 1
