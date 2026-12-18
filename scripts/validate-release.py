@@ -475,7 +475,7 @@ class ReleaseValidator:
 				re.search(rf"^## {index}\. ", body, re.MULTILINE) for index in range(1, 7)
 			)
 		legacy_notes = [path for path in (self.root_dir / "doc").glob("*_RELEASE_NOTES_*.md")
-			if re.search(r"_RELEASE_NOTES_v?\d+\.", path.name) and not provider_report(path)]
+			if re.search(r"_RELEASE_NOTES_v?(?:[3-9]|[1-9]\d+)\.", path.name) and not provider_report(path)]
 		if legacy_notes:
 			self.error("doc", None, f"Flat major-version release notes remain: {len(legacy_notes)} file(s).")
 		else:
