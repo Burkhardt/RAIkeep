@@ -51,6 +51,14 @@ install_native() {
 	local platform architecture rid archive url tmpdir
 	platform="$(uname -s)"
 	architecture="$(uname -m)"
+	if [[ "$platform" == Darwin && "$VERSION" =~ ^([0-9]+)\. ]] && (( BASH_REMATCH[1] >= 5 )); then
+		local os_version
+		os_version="$(sw_vers -productVersion)"
+		if (( ${os_version%%.*} < 14 )); then
+			echo "Amafu v5 native binaries require macOS 14+. On Ventura use the .NET 10 SDK and global or system mode with Amafu 5.0.1 or later." >&2
+			exit 1
+		fi
+	fi
 	case "$platform-$architecture" in
 		Darwin-arm64) rid="osx-arm64" ;;
 		Darwin-x86_64) rid="osx-x64" ;;
@@ -77,7 +85,7 @@ install_native() {
 	install -m 0755 "$tmpdir/amafu" /usr/local/bin/amafu
 	rm -rf "$tmpdir"
 	trap - EXIT
-	amafu --version
+	/usr/local/bin/amafu --version
 }
 
 case "$MODE" in

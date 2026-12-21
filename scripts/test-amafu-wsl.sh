@@ -8,7 +8,7 @@ scratch="$(mktemp -d "${TMPDIR:-/tmp}/raikeep-amafu-wsl.XXXXXXXX")"
 trap 'rm -rf -- "$scratch"' EXIT
 
 dotnet publish "$root/Amafu/amafu/amafu.csproj" --configuration Release \
-  --runtime linux-x64 --self-contained false -p:PublishAot=false -p:UseAppHost=false \
+  --framework net11.0 --runtime linux-x64 --self-contained false -p:PublishAot=false -p:UseAppHost=false \
   --output "$scratch/publish"
 
 RAIKEEP_AMAFU_WSL_PUBLISH="$scratch/publish" \
