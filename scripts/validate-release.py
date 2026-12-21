@@ -712,7 +712,7 @@ class ReleaseBumper:
 		path.write_text(updated, encoding="utf-8")
 		return True
 
-	def bump(self, *, versions_only: bool = False) -> bool:
+	def bump(self, *, versions_only: bool = False, validate: bool = True) -> bool:
 		v = self.target_version
 		major = v.split(".", 1)[0]
 		anchor = release_note_anchor(v)
@@ -947,8 +947,11 @@ class ReleaseBumper:
 				changed_count += 1
 
 
-		print(f"\n✨ Bump complete! ({changed_count} files touched/scaffolded)")
-		print("Now running release validation suite...\n")
+		print(f"\n✨ Bump complete! ({changed_count} files touched/scaffolded)", flush=True)
+		if not validate:
+			print("Validation deferred (--no-validate).", flush=True)
+			return True
+		print("Now running release validation suite...\n", flush=True)
 
 		validator = ReleaseValidator(self.root_dir, v, run_external_checks=self.run_external_checks)
 		stale = [old_v] if old_v and old_v != v else ["4.4.5", "4.4.6", "4.4.8"]
@@ -958,13 +961,13 @@ class ReleaseBumper:
 def main():
 	if len(sys.argv) == 2 and sys.argv[1] in {"-h", "--help"}:
 		print("Usage: python3 scripts/validate-release.py <version> [stale_version_1 stale_version_2 ...]")
-		print("   or: python3 scripts/validate-release.py --bump <new_version>")
+		print("   or: python3 scripts/validate-release.py --bump <new_version> [--versions-only] [--no-validate]")
 		return
 	if len(sys.argv) < 2:
 		print(
 			"Usage: python3 scripts/validate-release.py <version> [stale_version_1 stale_version_2 ...]"
 		)
-		print("   or: python3 scripts/validate-release.py --bump <new_version>")
+		print("   or: python3 scripts/validate-release.py --bump <new_version> [--versions-only] [--no-validate]")
 		sys.exit(1)
 
 	root_dir = Path(__file__).resolve().parent.parent
@@ -981,7 +984,10 @@ def main():
 			print(f"Error: Invalid version format '{new_version}'. Expected semantic version like '4.5.10'")
 			sys.exit(1)
 		bumper = ReleaseBumper(root_dir, manifest_path, new_version)
-		success = bumper.bump(versions_only="--versions-only" in sys.argv[3:])
+		success = bumper.bump(
+			versions_only="--versions-only" in sys.argv[3:],
+			validate="--no-validate" not in sys.argv[3:],
+		)
 		sys.exit(0 if success else 1)
 
 	version = sys.argv[1].lstrip("v")

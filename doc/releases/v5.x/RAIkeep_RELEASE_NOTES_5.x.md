@@ -1,5 +1,20 @@
 # RAIkeep Release Notes 5.x
 
+## 5.0.1
+
+- Release version: `5.0.1`
+- Coordination tag: `v5.0.1`
+
+### Highlights
+- [Provider report](../../RAIkeep_RELEASE_NOTES_v5.0.1.md) Release version `5.0.1`, coordination tag `v5.0.1`.
+- Release bump scripts now support `--no-validate` to defer the release validation suite; `--versions-only` and `--no-validate` are accepted by both `bump-version.py` and `validate-release.py`.
+- Validation output is flushed immediately, and the bump completion message prints before validation runs.
+
+### Coordinated Dependencies
+- Aligned with RAIkeep synchronized `5.0.1` line.
+
+---
+
 ## 5.0.0
 
 - Release version: `5.0.0`

@@ -1,5 +1,18 @@
 # RaiImage Release Notes 5.x
 
+## 5.0.1
+
+- Release version: `5.0.1`
+- Coordination tag: `v5.0.1`
+
+### Highlights
+- Participates in the coordinated 5.0.1 release.
+
+### Coordinated Dependencies
+- Aligned with RAIkeep synchronized `5.0.1` line.
+
+---
+
 ## 5.0.0
 
 - Release version: `5.0.0`
