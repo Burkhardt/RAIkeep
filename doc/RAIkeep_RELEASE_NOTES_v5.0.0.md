@@ -1,6 +1,6 @@
 # Release Notes: RAIkeep v5.0.0
 
-Sebastian (7021), RAIkeep Custodian · Candidate for Adele’s review
+Sebastian (7021), RAIkeep Custodian · Updated with post-release soak evidence
 
 [CR104_AOAIM_to_RAIkeep_Net11_Migration_Ext_Contract_and_v5_0_0.md](https://github.com/Burkhardt/AOAIM/blob/main/doc/CR104_AOAIM_to_RAIkeep_Net11_Migration_Ext_Contract_and_v5_0_0.md)
 incorporates [CR103_AOAIM_to_RAIkeep_ImageTreeFile_Keeps_Storage_Id.md](https://github.com/Burkhardt/AOAIM/blob/main/doc/CR103_AOAIM_to_RAIkeep_ImageTreeFile_Keeps_Storage_Id.md)
@@ -94,28 +94,32 @@ The umgodi-json suite passed 278 tests and skipped the opt-in sequence suite.
 
 ## 5. Release preparation
 
-The manifest still identifies 4.9.0 until coordinated preparation. The major
-version rehearsal covered v5 histories and preserved v4 history. Nemo’s
-RAIkeep script now uses the manifest for the 14 rolling histories under
-[doc/releases/v5.x](releases/v5.x/). Rita should update Engenho’s
-`PrepareRelease.ts` placeholder scan and review paths, which still target
-`v4.x`, and verify that the v5 histories are reviewed before publishing.
+The coordinated 5.0.0 release is recorded at `b06c76d`. The rehearsal
+covered v5 histories and preserved v4 history. Nemo’s RAIkeep script uses
+the manifest for the 14 rolling histories under [doc/releases/v5.x](releases/v5.x/).
 
 ## 6. Fleet gate and downstream adoption
 
-**R5 and AC-5 remain open.** No tag, push, publication or fleet provisioning
-has been performed for this candidate.
+**R5 / AC-5 live evidence passed on Mdlaka ↔ Themba.** RAI supplied
+`engenho_regression_pit_sync_1797889890941.json` for DropboxData with
+`--verify-expiry --allow-prod-nodes --nodes=Mdlaka,Themba`. Mdlaka substituted
+for the planned Neo. This receipt establishes the two-host soak only.
+It does not certify installation on the entire fleet or downstream adoption.
 
-1. Rita verifies SDK 11.0.101 and runtime 11.0.1 on reachable nodes, including
-   Cahora, Mzansi, Mdlaka, Neo, Themba, Themba-win and Ingwe. Recheck offline
-   nodes before they rejoin.
-2. After RAI’s explicit go, run `engenho prepare 5.0.0 --prev-version=4.9.0 --push`
-   and check all 16 components before `engenho release 5.0.0`.
-3. After runtime confirmation and publication, Rita runs
-   `engenho provision all --release 5.0.0` and supplies the Engenho receipt for
-   pits, jpit and cava on Neo ↔ Themba while Ixhiba is offline, or Themba ↔
-   Ixhiba if it returns first.
-4. Zébio and Sipho must retarget AOAIM and AfricaStage to `net11.0` before
-   restoring v5 packages to avoid NU1202. Audit extension checks. Zébio can
-   remove the ItemTreeTextFile workaround and Rita can replace Engenho’s four
-   local helpers with imports from `@raikeep/lastro` 5.0.0.
+Both hosts reported pits, jpit and cava 5.0.0. All six CR091 gates passed.
+97 writes (32 pits, 31 jpit, 34 cava) completed with zero errors. The 80
+reads created no flags. Flag propagation took 3,048 ms, the 500 KB pit
+took 3,049 ms and maintenance took 10.511 s against a 30 s limit.
+
+| Host | pits / jpit / cava | Canonical rows / unique IDs | Snapshot | Decision | Changes / receipts |
+| --- | --- | --- | --- | --- | --- |
+| Mdlaka | 97/97 each | 1,298 / 1,297 | 3/3 | Revoked | 0 / 0 |
+| Themba | 97/97 each | 1,298 / 1,297 | 3/3 | Revoked | 0 / 0 |
+
+All six direct inspections passed after grace without replay. DecisionPit
+preserved the JsonPit/4.8 revocation on both hosts.
+
+Zébio and Sipho must retarget AOAIM and AfricaStage to `net11.0` before
+restoring v5 packages to avoid NU1202. Audit extension checks. Zébio can
+remove the ItemTreeTextFile workaround and Rita can replace Engenho’s four
+local helpers with imports from `@raikeep/lastro` 5.0.0.
