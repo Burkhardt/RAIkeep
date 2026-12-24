@@ -421,7 +421,8 @@ class ReleaseValidator:
 			test_env["PYTHONPATH"] = os.pathsep.join(str(self.root_dir / repo) for repo in PYTHON_MODULES)
 			test_env.setdefault("NUGET_PACKAGES", str(Path.home() / ".nuget" / "packages"))
 			self.validate_command("CR075/CR076, CR102 and file-size regression tests", [
-				"dotnet", "test", "RAIkeep.slnx", "--nologo", "-p:UseLocalRAIkeepSources=true",
+				# Amafu CI tests both runtimes. The umbrella runs on .NET 11-only hosts.
+				"dotnet", "test", "RAIkeep.slnx", "--framework", "net11.0", "--nologo", "-p:UseLocalRAIkeepSources=true",
 				"--filter", "FullyQualifiedName~InventoryMatchingTests|FullyQualifiedName~MediaContentTests|FullyQualifiedName~IorgInventoryTests|FullyQualifiedName~FileInfoLengthTests|FullyQualifiedName~ConfigurationListingTests|FullyQualifiedName~Cr102LocalCliDistinguishesRepeatMissingAndEmpty",
 			], env=test_env)
 			pits_built = self.validate_command(
@@ -538,6 +539,13 @@ class ReleaseValidator:
 
 		# 6. README Files, Install Snippets, and Links
 		print("\n[6/7] Checking README headings, install commands & release links...")
+		for verb in ("install", "update"):
+			self.validate_file_contains(
+				"Amafu/README.md",
+				rf"^dotnet tool {verb} -g Amafu --version {re.escape(v)}$",
+				f"Amafu README global tool {verb} command",
+				flags=re.MULTILINE,
+			)
 		# Amafu uses an explicit, product-named current-version heading and three
 		# installer entry points. The script is the single executable install contract.
 		self.validate_file_contains(

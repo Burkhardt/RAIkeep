@@ -1,7 +1,7 @@
 {
 	"$schema": "./release-manifest.schema.json",
 	"name": "RAIkeep",
-	"current_version": "5.0.1",
+	"current_version": "5.1.0",
 	"packages": [
 		{
 			"name": "Amafu",
@@ -689,6 +689,16 @@
 					"description": "Amafu current-version heading",
 					"pattern": "(?m)^## Amafu v\\d+\\.\\d+\\.\\d+$",
 					"replacement": "## Amafu v{version}"
+				},
+				{
+					"description": "Amafu global tool install and update versions",
+					"pattern": "(?m)^dotnet tool (install|update) -g Amafu --version \\d+\\.\\d+\\.\\d+$",
+					"replacement": "dotnet tool \\1 -g Amafu --version {version}"
+				},
+				{
+					"description": "Amafu checkout installer versions",
+					"pattern": "scripts/InstallAmafu\\.sh (global|system|native) \\d+\\.\\d+\\.\\d+",
+					"replacement": "scripts/InstallAmafu.sh \\1 {version}"
 				},
 				{
 					"description": "Native installer version",

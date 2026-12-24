@@ -1,5 +1,19 @@
 # umgodi-json Release Notes 5.x
 
+## 5.1.0
+
+- Release version: `5.1.0`
+- Coordination tag: `v5.1.0`
+
+### Highlights
+- umgodi-json 5.1.0 is the active Python distributed-persistence distribution, aligned with the coordinated RAIkeep 5.1.0 release.
+- Install via pipx install "umgodi-json==5.1.0"; expected command versions are jpit v5.1.0 and umgodi v5.1.0.
+
+### Coordinated Dependencies
+- Aligned with RAIkeep synchronized `5.1.0` line.
+
+---
+
 ## 5.0.1
 
 - Release version: `5.0.1`
