@@ -1,0 +1,147 @@
+ ────────────────────────────────
+ bitola CLI (v5.1.0) on Nkosikazi
+ ────────────────────────────────
+/Users/RSB/Projects/GitHub/Engenho/src/activity/context.ts(15,1) recommendation RAI028 File has 621 lines (limit 600). Split independent responsibilities into modules.
+/Users/RSB/Projects/GitHub/Engenho/src/activity/context.ts(253,2) recommendation RAI027 runner has 225 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/activity/type_declaration.ts(10,1) recommendation RAI028 File has 670 lines (limit 600). Split independent responsibilities into modules.
+/Users/RSB/Projects/GitHub/Engenho/src/activity/type_declaration.ts(25,1) recommendation RAI027 generateContextDeclaration has 597 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/activity/worker.ts(78,1) recommendation RAI030 listenToParent reaches nesting depth 6 (limit 4). Consider guard clauses or a named helper.
+/Users/RSB/Projects/GitHub/Engenho/src/cli/config.ts(10,1) recommendation RAI028 File has 1394 lines (limit 600). Split independent responsibilities into modules.
+/Users/RSB/Projects/GitHub/Engenho/src/cli/config.ts(184,1) recommendation RAI027 probeLiveFleet has 192 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/cli/config.ts(579,1) recommendation RAI027 runConfigCommand has 735 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/cli/config.ts(579,1) recommendation RAI030 runConfigCommand reaches nesting depth 5 (limit 4). Consider guard clauses or a named helper.
+/Users/RSB/Projects/GitHub/Engenho/src/cli/cut_release.ts(12,1) recommendation RAI027 runCutReleaseCommand has 146 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/cli/daemon.ts(60,1) recommendation RAI027 runDaemonCommand has 159 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/cli/font.ts(13,1) recommendation RAI028 File has 1170 lines (limit 600). Split independent responsibilities into modules.
+/Users/RSB/Projects/GitHub/Engenho/src/cli/font.ts(223,1) recommendation RAI027 detectTerminalFontInternal has 347 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/cli/font.ts(223,1) recommendation RAI030 detectTerminalFontInternal reaches nesting depth 7 (limit 4). Consider guard clauses or a named helper.
+/Users/RSB/Projects/GitHub/Engenho/src/cli/font.ts(740,1) recommendation RAI027 installJetBrainsNerdFont has 221 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/cli/font.ts(740,1) recommendation RAI030 installJetBrainsNerdFont reaches nesting depth 5 (limit 4). Consider guard clauses or a named helper.
+/Users/RSB/Projects/GitHub/Engenho/src/cli/font.ts(998,1) recommendation RAI027 runFontCommand has 162 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/cli/prepare.ts(222,1) recommendation RAI027 runPrepareCommand has 187 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/cli/provision.ts(29,1) recommendation RAI027 runProvision has 287 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/cli/regression.ts(11,1) recommendation RAI028 File has 1904 lines (limit 600). Split independent responsibilities into modules.
+/Users/RSB/Projects/GitHub/Engenho/src/cli/regression.ts(521,17) recommendation RAI029 Long string contains embedded code. Move the program to a separately checked source file.
+/Users/RSB/Projects/GitHub/Engenho/src/cli/regression.ts(633,17) recommendation RAI029 Long string contains embedded code. Move the program to a separately checked source file.
+/Users/RSB/Projects/GitHub/Engenho/src/cli/regression.ts(863,17) recommendation RAI029 Long string contains embedded code. Move the program to a separately checked source file.
+/Users/RSB/Projects/GitHub/Engenho/src/cli/regression.ts(943,1) recommendation RAI027 runRegressionCommand has 900 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/cli/regression.ts(943,1) recommendation RAI030 runRegressionCommand reaches nesting depth 5 (limit 4). Consider guard clauses or a named helper.
+/Users/RSB/Projects/GitHub/Engenho/src/cli/release.ts(12,1) recommendation RAI028 File has 815 lines (limit 600). Split independent responsibilities into modules.
+/Users/RSB/Projects/GitHub/Engenho/src/cli/release.ts(300,1) recommendation RAI027 renderReleaseSummary has 127 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/cli/release.ts(492,1) recommendation RAI027 runDeploymentRelease has 122 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/cli/release.ts(628,1) recommendation RAI027 runReleaseCommand has 163 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/cli/release.ts(628,1) recommendation RAI030 runReleaseCommand reaches nesting depth 6 (limit 4). Consider guard clauses or a named helper.
+/Users/RSB/Projects/GitHub/Engenho/src/cli/run.ts(8,1) recommendation RAI028 File has 752 lines (limit 600). Split independent responsibilities into modules.
+/Users/RSB/Projects/GitHub/Engenho/src/cli/run.ts(275,1) recommendation RAI027 executeDelegatedImportVideo has 134 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/cli/run.ts(427,1) recommendation RAI027 runOperatorCommand has 312 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/cli/run.ts(427,1) recommendation RAI030 runOperatorCommand reaches nesting depth 7 (limit 4). Consider guard clauses or a named helper.
+/Users/RSB/Projects/GitHub/Engenho/src/cli/ui.ts(9,1) recommendation RAI028 File has 2132 lines (limit 600). Split independent responsibilities into modules.
+/Users/RSB/Projects/GitHub/Engenho/src/cli/ui.ts(695,1) recommendation RAI027 renderEngenhoHelp has 140 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/cli/ui.ts(1776,1) recommendation RAI027 renderTargetReport has 281 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/cli/update.ts(14,1) recommendation RAI028 File has 1289 lines (limit 600). Split independent responsibilities into modules.
+/Users/RSB/Projects/GitHub/Engenho/src/cli/update.ts(204,1) recommendation RAI027 updateLocalNode has 173 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/cli/update.ts(204,1) recommendation RAI030 updateLocalNode reaches nesting depth 5 (limit 4). Consider guard clauses or a named helper.
+/Users/RSB/Projects/GitHub/Engenho/src/cli/update.ts(455,9) recommendation RAI029 Long string contains embedded code. Move the program to a separately checked source file.
+/Users/RSB/Projects/GitHub/Engenho/src/cli/update.ts(448,1) recommendation RAI027 buildRemoteTypeScriptPayload has 244 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/cli/update.ts(718,1) recommendation RAI027 updateRemoteNode has 166 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/cli/update.ts(911,1) recommendation RAI027 renderUpdateTable has 148 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/cli/update.ts(1122,1) recommendation RAI027 runUpdate has 143 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/config/domain_roots.ts(139,1) recommendation RAI030 resolveDomainRoots reaches nesting depth 5 (limit 4). Consider guard clauses or a named helper.
+/Users/RSB/Projects/GitHub/Engenho/src/config/engenho_config.ts(86,1) recommendation RAI030 loadEngenhoConfig reaches nesting depth 7 (limit 4). Consider guard clauses or a named helper.
+/Users/RSB/Projects/GitHub/Engenho/src/config/fleet_config.ts(70,1) recommendation RAI030 getDefaultFleetConfigPath reaches nesting depth 5 (limit 4). Consider guard clauses or a named helper.
+/Users/RSB/Projects/GitHub/Engenho/src/config/fleet_config.ts(130,1) recommendation RAI030 loadFleetConfig reaches nesting depth 8 (limit 4). Consider guard clauses or a named helper.
+/Users/RSB/Projects/GitHub/Engenho/src/config/item_tree.ts(373,1) recommendation RAI030 resolveSafeMediaInput reaches nesting depth 5 (limit 4). Consider guard clauses or a named helper.
+/Users/RSB/Projects/GitHub/Engenho/src/daemon/capabilities.ts(73,1) recommendation RAI030 findBinary reaches nesting depth 7 (limit 4). Consider guard clauses or a named helper.
+/Users/RSB/Projects/GitHub/Engenho/src/daemon/dispatcher.ts(6,1) recommendation RAI028 File has 990 lines (limit 600). Split independent responsibilities into modules.
+/Users/RSB/Projects/GitHub/Engenho/src/daemon/dispatcher.ts(226,2) recommendation RAI030 reapStaleJobs reaches nesting depth 5 (limit 4). Consider guard clauses or a named helper.
+/Users/RSB/Projects/GitHub/Engenho/src/daemon/dispatcher.ts(368,2) recommendation RAI027 submit has 197 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/daemon/dispatcher.ts(681,2) recommendation RAI027 start has 172 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/daemon/server.ts(15,1) recommendation RAI028 File has 737 lines (limit 600). Split independent responsibilities into modules.
+/Users/RSB/Projects/GitHub/Engenho/src/daemon/server.ts(134,1) recommendation RAI027 createHandler has 423 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/docs/openapi.ts(5,1) recommendation RAI027 buildOpenApiSpec has 387 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/mcp/handler.ts(38,1) recommendation RAI027 handleMcpMessage has 201 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/abr_cmaf.ts(10,1) recommendation RAI028 File has 660 lines (limit 600). Split independent responsibilities into modules.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/ActivityScript.ts(13,1) recommendation RAI028 File has 740 lines (limit 600). Split independent responsibilities into modules.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/ActivityScript.ts(252,2) recommendation RAI027 run has 446 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/ActivityScript.ts(252,2) recommendation RAI030 run reaches nesting depth 9 (limit 4). Consider guard clauses or a named helper.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/argument_policy.ts(97,1) recommendation RAI027 validateBinaryArguments has 143 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/argument_policy.ts(97,1) recommendation RAI030 validateBinaryArguments reaches nesting depth 5 (limit 4). Consider guard clauses or a named helper.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/CleanPits.ts(202,2) recommendation RAI027 run has 191 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/ConvertDiagram.ts(16,1) recommendation RAI028 File has 801 lines (limit 600). Split independent responsibilities into modules.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/ConvertDiagram.ts(168,1) recommendation RAI027 compileSequencePumlToRaidManifest has 320 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/ConvertDiagram.ts(652,2) recommendation RAI027 run has 123 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/CutRelease.ts(15,1) recommendation RAI028 File has 711 lines (limit 600). Split independent responsibilities into modules.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/DeployApp.ts(12,1) recommendation RAI028 File has 887 lines (limit 600). Split independent responsibilities into modules.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/DeployApp.ts(159,1) recommendation RAI027 parseDeployAppParams has 223 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/DeployApp.ts(434,2) recommendation RAI027 run has 411 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/DeployIISApp.ts(68,1) recommendation RAI027 parseDeployIISAppParams has 141 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/DeployIISApp.ts(254,2) recommendation RAI027 run has 255 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/DotnetBuild.ts(189,2) recommendation RAI027 run has 131 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/FFmpeg.ts(313,2) recommendation RAI027 run has 213 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/FleetClouds.ts(190,1) recommendation RAI027 inspectRemote has 123 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/Git.ts(11,1) recommendation RAI028 File has 732 lines (limit 600). Split independent responsibilities into modules.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/Git.ts(236,2) recommendation RAI027 run has 460 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/ImportVideo.ts(13,1) recommendation RAI028 File has 3115 lines (limit 600). Split independent responsibilities into modules.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/ImportVideo.ts(355,1) recommendation RAI027 parseVideoImportParams has 273 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/ImportVideo.ts(1030,1) recommendation RAI030 fallbackRenderOnMdlaka reaches nesting depth 5 (limit 4). Consider guard clauses or a named helper.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/ImportVideo.ts(1470,1) recommendation RAI027 buildToneMapFilter has 152 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/ImportVideo.ts(1644,1) recommendation RAI030 probeVideoFile reaches nesting depth 5 (limit 4). Consider guard clauses or a named helper.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/ImportVideo.ts(1847,1) recommendation RAI030 resolveAutoStartSequence reaches nesting depth 5 (limit 4). Consider guard clauses or a named helper.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/ImportVideo.ts(2081,2) recommendation RAI027 run has 787 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/ImportVideo.ts(2081,2) recommendation RAI030 run reaches nesting depth 6 (limit 4). Consider guard clauses or a named helper.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/ListFiledVideoItems.ts(126,2) recommendation RAI027 run has 162 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/ListFiledVideoItems.ts(126,2) recommendation RAI030 run reaches nesting depth 7 (limit 4). Consider guard clauses or a named helper.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/ListVideos.ts(311,2) recommendation RAI027 run has 189 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/ListVideos.ts(311,2) recommendation RAI030 run reaches nesting depth 5 (limit 4). Consider guard clauses or a named helper.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/Magick.ts(237,2) recommendation RAI027 run has 182 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/MeasureCloudSync.ts(1,1) recommendation RAI028 File has 673 lines (limit 600). Split independent responsibilities into modules.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/MeasureCloudSync.ts(452,2) recommendation RAI027 run has 201 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/MeasureCloudSync.ts(452,2) recommendation RAI030 run reaches nesting depth 8 (limit 4). Consider guard clauses or a named helper.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/MediaCensus.ts(15,1) recommendation RAI028 File has 714 lines (limit 600). Split independent responsibilities into modules.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/MediaCensus.ts(150,1) recommendation RAI030 parseMediaCensusParams reaches nesting depth 5 (limit 4). Consider guard clauses or a named helper.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/MediaCensus.ts(249,1) recommendation RAI027 classifySubscriberFiles has 175 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/MediaCensus.ts(249,1) recommendation RAI030 classifySubscriberFiles reaches nesting depth 5 (limit 4). Consider guard clauses or a named helper.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/MediaCensus.ts(509,2) recommendation RAI027 run has 177 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/OpenPullRequest.ts(110,2) recommendation RAI027 run has 142 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/PnpmBuild.ts(254,2) recommendation RAI027 run has 187 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/PrepareRelease.ts(13,1) recommendation RAI028 File has 929 lines (limit 600). Split independent responsibilities into modules.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/PrepareRelease.ts(122,1) recommendation RAI030 inferPrevVersion reaches nesting depth 6 (limit 4). Consider guard clauses or a named helper.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/PrepareRelease.ts(523,2) recommendation RAI027 run has 374 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/ProvisionShell.ts(12,1) recommendation RAI028 File has 704 lines (limit 600). Split independent responsibilities into modules.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/ProvisionShell.ts(160,9) recommendation RAI029 Long string contains embedded code. Move the program to a separately checked source file.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/ProvisionShell.ts(369,27) recommendation RAI029 Long string contains embedded code. Move the program to a separately checked source file.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/ProvisionShell.ts(360,1) recommendation RAI027 buildWindowsProvisionPsScript has 123 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/ProvisionTenant.ts(12,1) recommendation RAI028 File has 620 lines (limit 600). Split independent responsibilities into modules.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/ProvisionTenant.ts(298,1) recommendation RAI027 runProvisionTenantWithDeps has 219 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/ProvisionTool.ts(12,1) recommendation RAI028 File has 3664 lines (limit 600). Split independent responsibilities into modules.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/ProvisionTool.ts(627,2) recommendation RAI027 run has 608 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/ProvisionTool.ts(627,2) recommendation RAI030 run reaches nesting depth 5 (limit 4). Consider guard clauses or a named helper.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/ProvisionTool.ts(1308,9) recommendation RAI029 Long string contains embedded code. Move the program to a separately checked source file.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/ProvisionTool.ts(1293,1) recommendation RAI027 buildProvisionTypeScriptPayload has 2281 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/RebuildVideoStream.ts(137,2) recommendation RAI027 run has 223 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/RebuildVideoStream.ts(137,2) recommendation RAI030 run reaches nesting depth 5 (limit 4). Consider guard clauses or a named helper.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/ReleaseChain.ts(13,1) recommendation RAI028 File has 1214 lines (limit 600). Split independent responsibilities into modules.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/ReleaseChain.ts(259,1) recommendation RAI030 extractReleaseDag reaches nesting depth 6 (limit 4). Consider guard clauses or a named helper.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/ReleaseChain.ts(863,3) recommendation RAI027 executePackage has 264 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/ReleaseChain.ts(863,3) recommendation RAI030 executePackage reaches nesting depth 9 (limit 4). Consider guard clauses or a named helper.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/ReleaseChain.ts(677,2) recommendation RAI027 run has 474 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/remote_exec.ts(113,1) recommendation RAI030 resolveLocalWorkingDirectory reaches nesting depth 7 (limit 4). Consider guard clauses or a named helper.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/RemuxHevcHvc1.ts(147,2) recommendation RAI027 run has 229 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/RemuxHevcHvc1.ts(147,2) recommendation RAI030 run reaches nesting depth 5 (limit 4). Consider guard clauses or a named helper.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/SelectVideoVariant.ts(123,2) recommendation RAI027 run has 300 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/SlowCopy.ts(167,1) recommendation RAI027 createStreamingSlowCopySession has 129 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/SlowCopy.ts(319,1) recommendation RAI027 runSlowCopy has 184 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/SwapIISRelease.ts(140,9) recommendation RAI029 Long string contains embedded code. Move the program to a separately checked source file.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/SwapIISRelease.ts(127,1) recommendation RAI027 buildSwapIISPowerShellScript has 169 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/SwapIISRelease.ts(341,2) recommendation RAI027 run has 122 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/SwapRelease/worker.ts(266,2) recommendation RAI030 probe reaches nesting depth 5 (limit 4). Consider guard clauses or a named helper.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/SwapRelease/worker.ts(83,1) recommendation RAI027 executeSwapRelease has 442 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/SwapRelease/worker.ts(83,1) recommendation RAI030 executeSwapRelease reaches nesting depth 5 (limit 4). Consider guard clauses or a named helper.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/SwapRelease.ts(99,1) recommendation RAI027 parseSwapReleaseParams has 124 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/SwapRelease.ts(350,2) recommendation RAI027 run has 128 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/VerifyPythonRelease.ts(8,1) recommendation RAI028 File has 632 lines (limit 600). Split independent responsibilities into modules.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/VerifyPythonRelease.ts(191,2) recommendation RAI027 run has 380 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/VerifyPythonRelease.ts(191,2) recommendation RAI030 run reaches nesting depth 6 (limit 4). Consider guard clauses or a named helper.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/VideoImportInbox.ts(1,1) recommendation RAI028 File has 1190 lines (limit 600). Split independent responsibilities into modules.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/VideoImportInbox.ts(370,1) recommendation RAI027 runVideoImportInboxSweep has 607 body lines (limit 120). Extract a cohesive operation.
+/Users/RSB/Projects/GitHub/Engenho/src/runners/VideoImportInbox.ts(370,1) recommendation RAI030 runVideoImportInboxSweep reaches nesting depth 7 (limit 4). Consider guard clauses or a named helper.
