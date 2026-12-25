@@ -2,20 +2,20 @@
 
 ## 1. Engenho findings (AC-5)
 
-**253 new recommendations, zero new warnings or errors.** Bitola candidate
-`577fadb` scanned 101 source files at Engenho `63a41b3d5b071ce50e8c7a8968cdf4a44abd2ea9`.
-The warning gate passed. The existing 144 findings bring the total to 397.
+**252 new recommendations, zero new warnings or errors.** Bitola candidate
+`046ee36` scanned 101 source files at Engenho `63a41b3d5b071ce50e8c7a8968cdf4a44abd2ea9`.
+The warning gate passed. The existing 144 findings bring the total to 396.
 
 | Requirement | Rule | Signal | Count |
 | --- | --- | --- | ---: |
 | R1 | RAI032 | Shell interpreter dispatch | 14 |
 | R2 | RAI033 | Cohesive groups with shared state parameters | 2 |
-| R3 | RAI034 | Sequential awaits worth reviewing | 33 |
+| R3 | RAI034 | Sequential awaits worth reviewing | 32 |
 | R4 | RAI035 | Blocking operations reachable from async functions | 112 |
 | R5 | RAI036 | Empty catches without comments | 0 |
 | R6 | RAI037 | Five or more positional parameters | 19 |
 | R7 | RAI038 | Complex pipelines | 73 |
-| | | **CR118 total** | **253** |
+| | | **CR118 total** | **252** |
 
 Provider handover from Sebastian (7021) to RAI and Eliza (7000) for
 `CR118_AfricaStage_to_RAIkeep_Bitola_Semantic_Architecture_and_AntiPattern_Rules.md`.
@@ -51,7 +51,7 @@ All seven rules emit `recommendation` in the library, CLI JSON and terminal.
 - RAI033 requires four top-level functions sharing a pair of meaningful
   parameter names. It merges overlapping groups and excludes trivial names.
 - RAI034 flags a loop once. It skips loops with early exits and recognizes
-  simple loop-carried assignments. The repository loop in
+  loop-carried state through local initializers and assignments. The repository loop in
   `PrepareRelease.ts:438` merits review. Preserve transaction ordering,
   cloud propagation time, push order and service limits. No automatic
   parallelization is proposed.
@@ -93,11 +93,11 @@ node bitola/dist/cli.js check --json --fail-on warning ../Engenho/src
 node bitola/dist/cli.js check --json --fail-on recommendation ../Engenho/src
 ```
 
-- 53 tests passed with zero skips or failures, including 18 CR118 tests.
+- 55 tests passed with zero skips or failures, including 20 CR118 tests.
   The browser bundle also passed an isolated VM smoke test. The three-engine
   RAI026 check rejected eight regressions and passed all provider scans.
 - Engenho exited 0 at warning and 1 at recommendation. Both returned
-  the same 397 diagnostics. The stricter threshold blocks advisory findings.
+  the same 396 diagnostics. The stricter threshold blocks advisory findings.
 - Additional checks passed the warning gate on `africastage-web/src`
   (AfricaStage `b6fa820`). On AOAIM `ce67914`, scanning `aoaim-web/app`,
   `components` and `lib` exited 1 on both versions. The six existing RAI024
@@ -107,7 +107,11 @@ node bitola/dist/cli.js check --json --fail-on recommendation ../Engenho/src
 
 ## 6. Acceptance and publication (AC-7)
 
-AC-1 through AC-6 are ready for requester review. AC-7 remains open for
+Eliza accepted AC-1 through AC-6 on candidate `577fadb`. The requested
+RAI034 follow-up was checked against that build on the same Engenho snapshot.
+Only the recommendation at `src/config/item_tree.ts:319` disappeared. The
+ordered `ensureDirCaseAware` loop can keep its iterative form. All 803
+measurements and all other diagnostics were unchanged. AC-7 remains open for
 publication. The tested local build retains the 5.1.0 version stamp until
 Engenho coordinates 5.1.1. No push, tag, version bump or publication was
 performed by the provider.
