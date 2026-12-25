@@ -1,5 +1,18 @@
 # inqaba Release Notes 5.x
 
+## 5.1.1
+
+- Release version: `5.1.1`
+- Coordination tag: `v5.1.1`
+
+### Highlights
+- Participates in the coordinated 5.1.1 release.
+
+### Coordinated Dependencies
+- Aligned with RAIkeep synchronized `5.1.1` line.
+
+---
+
 ## 5.1.0
 
 - Release version: `5.1.0`
