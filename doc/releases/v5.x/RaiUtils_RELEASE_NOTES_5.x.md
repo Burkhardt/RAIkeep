@@ -1,5 +1,18 @@
 # RaiUtils Release Notes 5.x
 
+## 5.1.2
+
+- Release version: `5.1.2`
+- Coordination tag: `v5.1.2`
+
+### Highlights
+- Participates in the coordinated 5.1.2 release.
+
+### Coordinated Dependencies
+- Aligned with RAIkeep synchronized `5.1.2` line.
+
+---
+
 ## 5.1.1
 
 - Release version: `5.1.1`
