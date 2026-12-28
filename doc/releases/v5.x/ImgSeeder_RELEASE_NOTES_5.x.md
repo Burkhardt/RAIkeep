@@ -1,5 +1,18 @@
 # ImgSeeder Release Notes 5.x
 
+## 5.1.3
+
+- Release version: `5.1.3`
+- Coordination tag: `v5.1.3`
+
+### Highlights
+- Participates in the coordinated 5.1.3 release.
+
+### Coordinated Dependencies
+- Aligned with RAIkeep synchronized `5.1.3` line.
+
+---
+
 ## 5.1.2
 
 - Release version: `5.1.2`

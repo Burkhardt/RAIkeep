@@ -28,21 +28,21 @@ and awaits independent consumer acceptance before Rainer's manual release.
 
 - [v4.5.17 release preparation](https://github.com/Burkhardt/RAIkeep/blob/main/doc/HANDOVER_RELEASE_PREP_v4.5.17.md) — manual start command, verification, and prepared commit identities.
 
-- [RAIkeep 5.1.2](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/RAIkeep_RELEASE_NOTES_5.x.md#512)
-- [Amafu 5.1.2](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/Amafu_RELEASE_NOTES_5.x.md#512)
-- [OsLibCore 5.1.2](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/OsLib_RELEASE_NOTES_5.x.md#512)
-- [RaiUtils 5.1.2](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/RaiUtils_RELEASE_NOTES_5.x.md#512)
-- [RaiImage 5.1.2](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/RaiImage_RELEASE_NOTES_5.x.md#512)
-- [RaiDiagram 5.1.2](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/RaiDiagram_RELEASE_NOTES_5.x.md#512)
-- [RaidSeeder 5.1.2](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/RaidSeeder_RELEASE_NOTES_5.x.md#512)
-- [JsonPit 5.1.2](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/JsonPit_RELEASE_NOTES_5.x.md#512)
+- [RAIkeep 5.1.3](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/RAIkeep_RELEASE_NOTES_5.x.md#513)
+- [Amafu 5.1.3](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/Amafu_RELEASE_NOTES_5.x.md#513)
+- [OsLibCore 5.1.3](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/OsLib_RELEASE_NOTES_5.x.md#513)
+- [RaiUtils 5.1.3](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/RaiUtils_RELEASE_NOTES_5.x.md#513)
+- [RaiImage 5.1.3](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/RaiImage_RELEASE_NOTES_5.x.md#513)
+- [RaiDiagram 5.1.3](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/RaiDiagram_RELEASE_NOTES_5.x.md#513)
+- [RaidSeeder 5.1.3](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/RaidSeeder_RELEASE_NOTES_5.x.md#513)
+- [JsonPit 5.1.3](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/JsonPit_RELEASE_NOTES_5.x.md#513)
 - [jsonpit-python 4.6.3](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v4.x/JsonPit.Python_RELEASE_NOTES_4.x.md#463) (Frozen; continued as [umgodi-json](https://github.com/Burkhardt/umgodi-json))
-- [inqaba 5.1.2](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/inqaba_RELEASE_NOTES_5.x.md#512)
-- [umgodi-json 5.1.2](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/umgodi-json_RELEASE_NOTES_5.x.md#512)
-- [vikela 5.1.2](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/vikela_RELEASE_NOTES_5.x.md#512)
-- [ImgSeeder 5.1.2](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/ImgSeeder_RELEASE_NOTES_5.x.md#512)
-- [PitSeeder 5.1.2](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/PitSeeder_RELEASE_NOTES_5.x.md#512)
-- [RaiGuard 5.1.2](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/RaiGuard_RELEASE_NOTES_5.x.md#512)
+- [inqaba 5.1.3](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/inqaba_RELEASE_NOTES_5.x.md#513)
+- [umgodi-json 5.1.3](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/umgodi-json_RELEASE_NOTES_5.x.md#513)
+- [vikela 5.1.3](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/vikela_RELEASE_NOTES_5.x.md#513)
+- [ImgSeeder 5.1.3](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/ImgSeeder_RELEASE_NOTES_5.x.md#513)
+- [PitSeeder 5.1.3](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/PitSeeder_RELEASE_NOTES_5.x.md#513)
+- [RaiGuard 5.1.3](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/RaiGuard_RELEASE_NOTES_5.x.md#513)
 
 - [CR051](https://github.com/Burkhardt/RAIkeep/blob/main/doc/CR/CR051_RAI_to_RAIkeep_Multiple-Cloud-Accounts-and-Named-Shortcuts.md) — multiple cloud accounts, named shortcuts, personal OneDrive selection, and noninteractive reconciliation.
 - [CR049](https://github.com/Burkhardt/RAIkeep/blob/main/doc/CR/CR049_AIA_and_jsonpit_to_RAIkeep_Live-ID-Validation_and_Zip-Image-Import.md) — live-ID validation, ZIP image import, stdin receipts, and EXIF clarifications.
