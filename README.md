@@ -59,7 +59,7 @@ validation, dependency-order documentation, and sequential release automation.
 
 ## Current release line
 
-The prepared coordinated release is `5.1.3`. Inqaba supplies Python path,
+The prepared coordinated release is `5.2.0`. Inqaba supplies Python path,
 file, and configuration APIs. Umgodi uses those APIs and provides the active
 `jpit` and `umgodi` commands. Install `umgodi-json` and import `umgodi`.
 The [archived `jsonpit-python` implementation](doc/JSONPIT_PYTHON_SUNSET.md)
@@ -81,23 +81,23 @@ The [RAIkeep Manifesto](https://github.com/Burkhardt/RAIkeep/blob/main/MANIFESTO
 explains why transparent, historical JSON matters for agentic engineering and
 defines JsonPit's asynchronous persistence and eventual-durability model.
 
-Prepared 5.1.3 release notes:
+Prepared 5.2.0 release notes:
 
-- [Amafu 5.1.3](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/Amafu_RELEASE_NOTES_5.x.md#513)
-- [OsLibCore 5.1.3](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/OsLib_RELEASE_NOTES_5.x.md#513)
-- [RaiUtils 5.1.3](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/RaiUtils_RELEASE_NOTES_5.x.md#513)
-- [RaiImage 5.1.3](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/RaiImage_RELEASE_NOTES_5.x.md#513)
-- [RaiDiagram 5.1.3](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/RaiDiagram_RELEASE_NOTES_5.x.md#513)
-- [RaidSeeder 5.1.3](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/RaidSeeder_RELEASE_NOTES_5.x.md#513)
-- [JsonPit 5.1.3](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/JsonPit_RELEASE_NOTES_5.x.md#513)
+- [Amafu 5.2.0](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/Amafu_RELEASE_NOTES_5.x.md#520)
+- [OsLibCore 5.2.0](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/OsLib_RELEASE_NOTES_5.x.md#520)
+- [RaiUtils 5.2.0](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/RaiUtils_RELEASE_NOTES_5.x.md#520)
+- [RaiImage 5.2.0](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/RaiImage_RELEASE_NOTES_5.x.md#520)
+- [RaiDiagram 5.2.0](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/RaiDiagram_RELEASE_NOTES_5.x.md#520)
+- [RaidSeeder 5.2.0](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/RaidSeeder_RELEASE_NOTES_5.x.md#520)
+- [JsonPit 5.2.0](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/JsonPit_RELEASE_NOTES_5.x.md#520)
 - [JsonPit.Python 4.6.3](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v4.x/JsonPit.Python_RELEASE_NOTES_4.x.md#463)
-- [inqaba 5.1.3](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/inqaba_RELEASE_NOTES_5.x.md#513)
-- [umgodi-json 5.1.3](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/umgodi-json_RELEASE_NOTES_5.x.md#513)
-- [vikela 5.1.3](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/vikela_RELEASE_NOTES_5.x.md#513)
-- [ImgSeeder 5.1.3](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/ImgSeeder_RELEASE_NOTES_5.x.md#513)
-- [PitSeeder 5.1.3](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/PitSeeder_RELEASE_NOTES_5.x.md#513)
-- [RaiGuard 5.1.3](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/RaiGuard_RELEASE_NOTES_5.x.md#513)
-- [RAIkeep 5.1.3](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/RAIkeep_RELEASE_NOTES_5.x.md#513)
+- [inqaba 5.2.0](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/inqaba_RELEASE_NOTES_5.x.md#520)
+- [umgodi-json 5.2.0](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/umgodi-json_RELEASE_NOTES_5.x.md#520)
+- [vikela 5.2.0](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/vikela_RELEASE_NOTES_5.x.md#520)
+- [ImgSeeder 5.2.0](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/ImgSeeder_RELEASE_NOTES_5.x.md#520)
+- [PitSeeder 5.2.0](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/PitSeeder_RELEASE_NOTES_5.x.md#520)
+- [RaiGuard 5.2.0](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/RaiGuard_RELEASE_NOTES_5.x.md#520)
+- [RAIkeep 5.2.0](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/RAIkeep_RELEASE_NOTES_5.x.md#520)
 
 The prior coordinated line remains documented in [RAIkeep 4.1.0 release notes](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v4.x/RAIkeep_RELEASE_NOTES_4.x.md#410).
 
