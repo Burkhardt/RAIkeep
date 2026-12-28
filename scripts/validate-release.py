@@ -412,6 +412,8 @@ class ReleaseValidator:
 		# 3. Python tests and cross-runtime CLI discovery/help parity
 		if self.run_external_checks:
 			print("\n[3/7] Running Python tests and pits/jpit/cava CLI parity...")
+			self.validate_command("Python guardrails", [sys.executable, "scripts/check-python-guardrails.py"])
+			self.validate_command("Python guardrail regression tests", [sys.executable, "scripts/test-python-guardrails.py"])
 			self.validate_command("CLI style source parity", [sys.executable, "scripts/sync-cli-style.py", "--check"])
 			self.validate_command("Trusted Publishing workflow and release-ref checks", [sys.executable, "scripts/test-trusted-publishing.py"])
 			self.validate_command("Retired release-chain guard", ["bash", "scripts/test-retired-release-chain.sh"])

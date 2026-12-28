@@ -12,3 +12,15 @@ def local_pit_root(prefix: str) -> TemporaryDirectory:
     if any(parent.is_relative_to(Path(root).resolve()) for root in config.clouds.values()):
         raise RuntimeError("Local parity requires a TempDir outside configured cloud roots")
     return TemporaryDirectory(prefix=prefix, dir=parent)
+
+
+def seed_local_pit(directory: Path, rows=()):
+    """Build a clean, ticket-free baseline with original history timestamps."""
+    from inqaba import InqPath
+    from umgodi import Pit, PitSaveOutcome
+
+    with Pit(InqPath.from_directory(directory), directory.name, unflagged=True) as store:
+        for row in rows:
+            store.add(row, refresh_modified=False)
+        result = store.save(force=True)
+        assert result.outcome == PitSaveOutcome.WROTE, result
