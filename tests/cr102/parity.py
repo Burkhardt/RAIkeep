@@ -8,7 +8,7 @@ import sys
 
 root = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(root / "tests"))
-from local_pit_root import local_pit_root
+from local_pit_root import local_pit_root, seed_local_pit
 
 tools = {
     "pits": ["dotnet", root / "PitSeeder/pits/bin" / ("Debug" if "--debug-build" in sys.argv else "Release") / "net11.0/pits.dll"],
@@ -67,7 +67,7 @@ for nested in (False, True):
     with local_pit_root(prefix="cr102-replay-") as base:
         directory = Path(base) / "Driver"
         directory.mkdir()
-        (directory / "Driver.pit").write_text("[]")
+        seed_local_pit(directory)
         rows = [
             {"Id": key, "Modified": f"2026-01-01T00:00:0{i}.0000000Z", "Deleted": False, "Lap": i}
             for i, key in enumerate(("A", "B", "A"), 1)

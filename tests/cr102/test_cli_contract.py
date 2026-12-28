@@ -12,7 +12,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tests"))
-from local_pit_root import local_pit_root
+from local_pit_root import local_pit_root, seed_local_pit
 
 TOOLS = {
     "pits": ["dotnet", ROOT / "PitSeeder/pits/bin/Debug/net11.0/pits.dll"],
@@ -60,7 +60,7 @@ def cli(request, local_root):
                 for year, label, code in [(2021, "Max", "8001"), (2019, "Ana", "4001")]
             ]
         ]
-        (directory / (pit + ".pit")).write_text(json.dumps(history), encoding="utf-8")
+        seed_local_pit(directory, history[0])
 
     def invoke(*args, reject=False, stdin="", activate=False, root_flag="-r", logo=False):
         env = os.environ.copy()
@@ -335,7 +335,7 @@ def test_competing_local_writers_replay_across_engines(local_root):
     root = local_root / "tenant"
     pit = root / "Person"
     pit.mkdir(parents=True)
-    (pit / "Person.pit").write_text("[]")
+    seed_local_pit(pit)
     env = os.environ.copy()
     env["PYTHONPATH"] = os.pathsep.join(str(ROOT / d) for d in ("umgodi-json", "inqaba"))
 

@@ -64,6 +64,9 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tests"))
+from local_pit_root import seed_local_pit
+
 BIN = Path(sys.executable).parent
 TOOLS = {
     "pits": ["dotnet", ROOT / "PitSeeder/pits/bin/Debug/net11.0/pits.dll"],
@@ -90,7 +93,7 @@ class QuartetPatch(unittest.TestCase):
                     folder.mkdir(parents=True)
                     row = dict(Id="A", Name="Before", Deleted=False,
                                Modified="2020-01-01T00:00:00.0000000Z")
-                    (folder / f"{pit}.pit").write_text(json.dumps([[row]]))
+                    seed_local_pit(folder, [row])
                     (source / f"{pit}.json5").write_text('[{"Id":"A","Name":"After"}]')
 
                 def run(*args):
