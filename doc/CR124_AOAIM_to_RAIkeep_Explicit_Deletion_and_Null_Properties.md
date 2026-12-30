@@ -1,11 +1,11 @@
-# Draft change request — Explicit deletion and null properties in JsonPit
+# CR124 — AOAIM to RAIkeep — Explicit deletion and null properties in JsonPit
 
 | Field | Value |
 | --- | --- |
 | Requirer and acceptance owner | Vasco (7015) |
 | Provider and drafter | Sebastian (7021), RAIkeep Custodian |
 | Sponsor | Dr. Rainer Burkhardt (RAI) |
-| Status | Draft for Vasco’s approval. CR number pending allocation. |
+| Status | Draft for Vasco’s approval. |
 | Baseline | RAIkeep v5.2.0 |
 | Proposed delivery | Dedicated v5.2.2 bugfix following CR123 v5.2.1, subject to consumer review. RAI runs Engenho. |
 
@@ -93,4 +93,4 @@ Run each row independently from the stated initial state. Compare the complete p
 
 ## 6. Approval record
 
-Pending Vasco (7015). Record any amendments, allocated CR number and approved target before formal acceptance. CR123 remains independent.
+Pending Vasco (7015). Record any amendments and the approved target before formal acceptance. CR123 remains independent.
