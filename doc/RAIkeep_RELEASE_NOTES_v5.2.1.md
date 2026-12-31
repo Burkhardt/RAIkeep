@@ -2,7 +2,7 @@
 
 ## 1. Scope
 
-Provider candidate for Adele's acceptance of CR123 R2 and R3, with R4 verification. Source request in AOAIM, `doc/CR123_AOAIM_to_RAIkeep_Iorg_Canonical_MediaTree_Placement_Rendition_Lifecycle_and_Flat_MediaCloud.md`. R1 exact placement shipped in 5.1.3. No migration of existing files.
+**Unreleased candidate.** This is the original CR123 R2 and R3 acceptance record. The implementation is included in [v5.2.2](RAIkeep_RELEASE_NOTES_v5.2.2.md). Source request in AOAIM, `doc/CR123_AOAIM_to_RAIkeep_Iorg_Canonical_MediaTree_Placement_Rendition_Lifecycle_and_Flat_MediaCloud.md`. R1 exact placement shipped in 5.1.3. No migration of existing files.
 
 ## 2. R2 and AC-2 · Rendition lifecycle
 
@@ -39,4 +39,4 @@ R3.1 and R3.2 use the configured live and test media roles for flat `<cloudRoot>
 
 ## 6. Handover
 
-Adele can review AC-2 through AC-4 against this candidate. Rita can migrate the runner to the documented iorg operations and use Lastro for path resolution. The operator retains release control through Engenho. No retroactive cleanup of legacy poster names is included.
+Adele accepted AC-2 through AC-4 against this candidate. Rita can migrate the runner to the documented iorg operations and use Lastro for path resolution. The operator retains release control through Engenho. No retroactive cleanup of legacy poster names is included.
