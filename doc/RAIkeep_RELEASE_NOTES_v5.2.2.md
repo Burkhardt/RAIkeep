@@ -38,7 +38,7 @@ Candidate scans counted RAI049 only. Rail found zero in AOAIM and one in AfricaS
 | --- | --- | ---: |
 | JsonPit | f18caa5 | 271 |
 | PitSeeder | a290bbc | 137 |
-| umgodi-json | 1a3c476 | 283 |
+| umgodi-json | 1a3c476, then a340025 | 283 before follow-up, 5 focused tests after |
 | cava-json | 0b1068e | 22 |
 | RaiGuard and rail | 1796d19 | 176 + 56 |
 | Vikela | e1d214e | 181 |
@@ -48,4 +48,6 @@ The CLI contract and quartet suite passed 63 tests with 16 subtests. RAI026 pass
 
 **Scope and skips.** One Python test was skipped. The opt-in sequence suite is destructive and cloud-backed, and its C# side would invoke installed pits 5.2.0. The local parity test used the candidate Debug pits, checkout Python modules and built Cava instead. JsonPit and PitSeeder counts exclude Cloud and CloudEffect categories. No fleet or release operations were performed.
 
-Vasco and Adele review this candidate on `codex/cr124-5.2.2`. Consumer owners should complete the migrations in the decision before adoption. RAI controls the release through Engenho after CR123 and formal acceptance.
+Vasco and Adele [accepted CR124 and the three loss fixes](https://github.com/Burkhardt/AOAIM/blob/e0a1fdc/doc/CR124_Accepted_Explicit_Deletion_and_Null_Properties_v5_2_2.md) at umbrella commit `890b3a8`. Their requested Python follow-up verifies that rejected raw removals report `Who.A` and `Deep.B.C` and preserve the accepted state. No repeat acceptance was requested.
+
+Two static checks remain for a later release. Rail does not yet diagnose a live bucket's `Remove("A")` and Bitola does not yet diagnose `delete item.F`. Runtime enforcement applies to both. Consumer owners should complete the migrations in the decision before adoption. RAI controls the release through Engenho.
