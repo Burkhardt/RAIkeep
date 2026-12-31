@@ -205,6 +205,20 @@ def test_revoke_and_reinstate(cli):
     assert len(cli("history", "Person", "A", "--revisions", "--json")["Decisions"]) == 2
 
 
+def test_independent_set_and_deletion(cli):
+    cli("seed", "Person", "--source", "-", stdin='{"Id":"A","Status":"Doing"}')
+    cli("del-prop", "Person", "A", "Address.Zip")
+    history = cli("history", "Person", "A", "--revisions", "--json")["Revisions"]
+    assert len(history) == 4
+    for field in ("Status", "Address"):
+        key = next(r["RevisionId"] for r in history if r["Fragment"].get(field) in ("Doing", {"Zip": None}))
+        for verb in ("revoke", "reinstate"):
+            cli(verb, "Person", "A", key, "--reason", "G07", "--json", activate=True)
+            row = cli("get", "Person", "A", "--json")
+            assert row.get("Status") == (None if verb == "revoke" and field == "Status" else "Doing")
+            assert row.get("Address", {}).get("Zip") == ("8001" if verb == "revoke" and field == "Address" else None)
+
+
 def test_delete_property(cli):
     cli("delete-property", "Person", "A", "Address..Zip", reject=True)
     cli("del-prop", "Person", "A", "Address.Zip")

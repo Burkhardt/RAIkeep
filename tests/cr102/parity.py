@@ -20,15 +20,20 @@ assert (root / "lastro/tests/golden.json").read_bytes() == (root / "RaiImage/Rai
 assert (root / "cava-json/tests/identity.json").read_bytes() == (root / "JsonPit/JsonPit.Tests/cr101-identity.json").read_bytes()
 
 
+assert len({(root / d / "cr124.json").read_bytes() for d in
+            ("JsonPit/JsonPit.Tests", "umgodi-json/tests", "cava-json/tests")}) == 1
+
+
 def invoke(tool, verb, *args, activate=False, fail=False):
     env = os.environ.copy()
     env.pop("RAIKEEP_ENABLE_REVOCATIONS", None)
     if activate:
         env["RAIKEEP_ENABLE_REVOCATIONS"] = "1"
-    result = subprocess.run([*tools[tool], verb, "Driver", *args, "-n", "-r", base + os.sep, *([] if verb == "seed" else ["--json"])],
+    machine = verb not in ("seed", "delete-property")
+    result = subprocess.run([*tools[tool], verb, "Driver", *args, "-n", "-r", base + os.sep, *(["--json"] if machine else [])],
                             env=env, capture_output=True, text=True, timeout=30)
     assert result.returncode == int(fail), (tool, verb, result.stderr[:500], result.stdout[:200])
-    if not fail and verb != "seed":
+    if not fail and machine:
         return json.loads(result.stdout)
 
 
@@ -82,6 +87,48 @@ for nested in (False, True):
         assert len(compare("history", "A", "--revisions")["Revisions"]) == 2
         assert before == {p: p.read_bytes() for p in directory.iterdir()}
         print(f"All readers replayed {'nested' if nested else 'flat'} A1, B1, A2 without writes")
+
+# CR124: real writes by every engine, inspected through all four CLI names.
+# Use a new directory per writer so no prior history can mask a missing change.
+for writer in ("pits", "jpit", "cava"):
+    with local_pit_root(prefix="cr124-delete-") as base:
+        source = Path(base) / "source.json"
+        source.write_text(json.dumps({"Id": "A", "School": "CMS", "SchoolName": "Old",
+                                      "Who": {"A": ["p1"], "B": ["p2"]}}))
+        invoke(writer, "seed", "--source", source)
+        for step, path in enumerate((None, "SchoolName", "Who.A")):
+            if path:
+                invoke(writer, "delete-property", "A", path)
+            row = compare("get", "A")
+            assert row["School"] == "CMS" and row["Who"]["B"] == ["p2"]
+            assert ("SchoolName" in row) == (step == 0)
+            assert ("A" in row["Who"]) == (step < 2)
+            history = compare("history", "A", "--revisions")["Revisions"]
+            assert len(history) == step + 1
+            if path:
+                fragment = history[0]["Fragment"]
+                sparse = {k: v for k, v in fragment.items() if k not in ("Id", "Modified", "Deleted")}
+                assert sparse == ({"SchoolName": None} if step == 1 else {"Who": {"A": None}})
+        print(f"{writer}: four readers agree on both deletions and all revisions", flush=True)
+
+# Historical tombstones must pass through both CR100 input formats.
+for single in (True, False):
+    with local_pit_root(prefix="cr124-replay-") as base:
+        directory = Path(base) / "Driver"
+        directory.mkdir()
+        first = dict(Id="A", Modified="2026-01-01T00:00:01.0000000Z", Deleted=False, Who={"A": 1, "B": 2})
+        last = dict(Id="A", Modified="2026-01-01T00:00:02.0000000Z", Deleted=False, Who={"A": None})
+        seed_local_pit(directory, [first] if single else [])
+        payload = json.dumps([[last]] if single else [first, last], separators=(",", ":")).encode()
+        digest = hashlib.sha256(payload).hexdigest()
+        change = directory / f"639028224020000000_Peer-cava-1_{digest[:4] if single else digest}.json"
+        change.write_bytes(payload)
+        assert compare("get", "A")["Who"] == {"B": 2}
+        assert compare("get", "A", "--at", first["Modified"])["Who"] == first["Who"]
+        key = next(r["RevisionId"] for r in compare("history", "A", "--revisions")["Revisions"]
+                   if r["Fragment"]["Who"] == last["Who"])
+        assert compare("get", "A", "--without", key)["Who"] == first["Who"]
+        assert change.read_bytes() == payload
 
 # Exercise a Cava-written event archive through the C# and Python audit readers.
 with local_pit_root(prefix="cr102-events-") as base:

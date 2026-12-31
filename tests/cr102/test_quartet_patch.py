@@ -55,6 +55,15 @@ class QuartetPatch(unittest.TestCase):
                         self.assertIn("--patch", result.stdout + result.stderr)
                         self.assertEqual(snapshot(data), before)
 
+                # CR124: the last invalid entity must reject the whole quartet.
+                bad = source / "Activity.json5"
+                bad.write_text('[{"Id":"A","Name":"After"},{"Id":"Z","What":{"Target":null}}]')
+                for mode in (("--wwwa", source), ("Activity", bad)):
+                    result = run("seed", mode[0], "--source", mode[1])
+                    self.assertNotEqual(result.returncode, 0, result)
+                    self.assertIn("What.Target", result.stdout + result.stderr)
+                    self.assertEqual(snapshot(data), before)
+
                 # Positive control: exactly the same ID and payload in one named pit.
                 result = run("seed", "Person", "--source", source / "Person.json5", "--patch")
                 self.assertEqual(result.returncode, 0, result)

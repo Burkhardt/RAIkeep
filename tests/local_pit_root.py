@@ -21,6 +21,6 @@ def seed_local_pit(directory: Path, rows=()):
 
     with Pit(InqPath.from_directory(directory), directory.name, unflagged=True) as store:
         for row in rows:
-            store.add(row, refresh_modified=False)
+            store.add_historical(row)
         result = store.save(force=True)
         assert result.outcome == PitSaveOutcome.WROTE, result

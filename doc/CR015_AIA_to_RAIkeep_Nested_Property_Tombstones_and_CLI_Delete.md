@@ -43,6 +43,8 @@ CR015 closes both gaps while preserving JsonPit's append-only history.
 
 ### 3.1 Nested property tombstones (`JsonPit`)
 
+[CR124](https://github.com/Burkhardt/AOAIM/blob/88d6911/doc/CR124_AOAIM_to_RAIkeep_Explicit_Deletion_and_Null_Properties.md) limits this tombstone convention to engine-generated history and replay. New public changes reject null properties. Use the [explicit deletion API](DECISION_CR124_Explicit_Deletion_and_Migration.md).
+
 - A JSON null at any nesting depth is a property tombstone during JsonPit merge
   and projection.
 - Projected reads and exports omit the tombstoned property rather than exposing

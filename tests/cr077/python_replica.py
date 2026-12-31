@@ -12,7 +12,7 @@ try:
 	item = pit["Ego"]
 	if operation == "rename":
 		item["Name"] = "RemoteRename"
-		del item["Namespace"]
+		item.delete_property("Namespace")
 		count = len(pit.historic_items["Ego"].history)
 		assert pit.add(item) is False
 		assert len(pit.historic_items["Ego"].history) == count
